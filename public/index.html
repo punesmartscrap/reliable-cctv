@@ -1220,13 +1220,12 @@
           .replace(/[\s().-]/g, '')
           .replace(/^(?:\+91|91(?=\d{10}$)|0(?=\d{10}$))/, '');
 
-        if (!data.name.trim() || !/^[1-9]\d{9}$/.test(cleanPhone) || !data.serviceRequired || !data.serviceType || !data.location.trim()) {
+        if (!data.name.trim() || !/^[6-9]\d{9}$/.test(cleanPhone) || !data.serviceRequired || !data.serviceType || !data.location.trim()) {
           err.textContent = 'Please complete all required fields (*) with a valid 10-digit Indian mobile number.';
           err.classList.remove('hidden');
           return;
         }
         data.mobile = cleanPhone;
-        }
 
         const payload = {
           docType: 'TICKET',
