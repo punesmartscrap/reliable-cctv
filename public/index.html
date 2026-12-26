@@ -64,14 +64,19 @@
     .types input:checked + span b { color: #f3a27d; }
     .types input:focus-visible + span { outline: 3px solid var(--signal); outline-offset: 2px; }
 
-    .field input, .field textarea {
+    .field input, .field select, .field textarea {
       width: 100%; min-height: 3.1rem; padding: .7rem .8rem; font: inherit; color: inherit;
       background: var(--sheet); border: 1.5px solid var(--field); border-radius: 4px; appearance: none;
     }
     .field textarea { min-height: 7rem; resize: vertical; display: block; }
+    .field textarea.compact { min-height: 4.5rem; }
     ::placeholder { color: #69766f; opacity: 1; }
-    .field :is(input, textarea):focus { outline: 3px solid var(--signal); outline-offset: 1px; border-color: var(--ink); }
+    .field :is(input, select, textarea):focus { outline: 3px solid var(--signal); outline-offset: 1px; border-color: var(--ink); }
     .field [aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
+    .note-box { padding: .9rem 1rem; border: 1.5px solid var(--rule); border-radius: 4px; background: var(--sheet); }
+    .note-box summary { font-weight: 700; cursor: pointer; }
+    .note-box p { margin-top: .55rem; font-size: .92rem; }
+    .note-box .muted { color: var(--ink-soft); }
     .err { margin-top: .35rem; color: var(--error); font-weight: 600; font-size: .95rem; }
     .err:empty { display: none; }
 
@@ -162,22 +167,109 @@
           <p class="err" id="customerPhone-err"></p>
         </div>
         <div id="ticket-fields" hidden>
+          <details class="note-box" style="margin-bottom:1.1rem">
+            <summary>Service Registration Info &amp; Rules (PCMC / Pune)</summary>
+            <p><strong>Areas:</strong> Akurdi, Nigdi, Wakad, Ravet, Hinjawadi, Tathawade, Moshi &amp; nearby.</p>
+            <p><strong>How it works:</strong> Submit form &rarr; ID generated &rarr; Share on WhatsApp &rarr; Slot &amp; technician assigned after payment confirmation.</p>
+            <p class="muted">Registration only; slot is not guaranteed until confirmed. Inspection, spares, or repair charges are communicated after diagnosis.</p>
+          </details>
           <div class="field" style="margin-bottom:1.1rem">
-            <label for="serviceType">Service type</label>
-            <input id="serviceType" name="serviceType" value="Slot Booking And Site Survey" maxlength="100">
+            <label for="serviceRequired">Service required</label>
+            <select id="serviceRequired" name="serviceRequired">
+              <option>Inspection &amp; Slot Confirmation</option>
+              <option>CCTV Installation</option>
+              <option>CCTV Maintenance / Repair</option>
+              <option>Access Control System Installation</option>
+              <option>Video Door Phone Installation</option>
+              <option>Shutter Alarm System</option>
+              <option>Fire Alarm System</option>
+              <option>Electrical / Electrician Service</option>
+              <option>Home / Office Automation</option>
+              <option>GPS Tracker Installation / Service</option>
+              <option>Printer Repair / Service</option>
+              <option>Internet / Broadband Service</option>
+              <option>Biometric Attendance System Installation</option>
+              <option>Computer/Laptop Sales &amp; Service</option>
+              <option>Video Conferencing Solutions</option>
+              <option>Website/App Setup</option>
+              <option>Storage &amp; Logistics</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:1.1rem">
+            <label for="serviceType">Service requirement type</label>
+            <select id="serviceType" name="serviceType">
+              <option>Slot Booking And Site Survey</option>
+              <option>Emergency Breakdown</option>
+              <option>Service Request</option>
+              <option>Maintenance Visit</option>
+              <option>New Installation</option>
+              <option>Site Survey</option>
+              <option>Upgrade Existing System</option>
+              <option>Additional Device Installation</option>
+              <option>System Relocation</option>
+              <option>AMC Enquiry</option>
+              <option>Warranty Claim</option>
+              <option>Quotation Required</option>
+              <option>Consultation Required</option>
+              <option>Annual Inspection</option>
+              <option>Demo Required</option>
+              <option>Other</option>
+            </select>
           </div>
           <div class="field" style="margin-bottom:1.1rem">
             <label for="dateSlot">Date slot</label>
             <input id="dateSlot" name="dateSlot" type="date">
           </div>
           <div class="field" style="margin-bottom:1.1rem">
-            <label for="timeSlot">Time slot</label>
+            <label for="timeSlot">Preferred visit time</label>
             <input id="timeSlot" name="timeSlot" placeholder="e.g. 2:00 PM - 3:00 PM" maxlength="40">
           </div>
-          <div class="field">
-            <label for="location">Service location</label>
-            <input id="location" name="location" placeholder="e.g. Akurdi" maxlength="120">
+          <div class="field" style="margin-bottom:1.1rem">
+            <label for="location">Address / Map location</label>
+            <textarea id="location" name="location" class="compact" placeholder="e.g. Akurdi, street, landmark, or Maps link" maxlength="250"></textarea>
           </div>
+          <div class="field" style="margin-bottom:1.1rem">
+            <label for="areaCode">Area service code <span class="opt">(optional)</span></label>
+            <input id="areaCode" name="areaCode" placeholder="e.g. 411044 / PCMC-AKD" maxlength="30">
+          </div>
+          <div class="field" style="margin-bottom:1.1rem">
+            <label for="visitAck">&#8377;413 technician visit &amp; slot booking note (scheduled only after payment)</label>
+            <select id="visitAck" name="visitAck">
+              <option value="Yes">Yes &mdash; I understand</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:1.1rem">
+            <label for="paymentMethod">Preferred payment method</label>
+            <select id="paymentMethod" name="paymentMethod">
+              <option>Razorpay Link / UPI</option>
+              <option>UPI QR</option>
+              <option>Cash</option>
+              <option>Bank Transfer / NEFT</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:1.1rem">
+            <label for="existingCustomer">Existing customer</label>
+            <select id="existingCustomer" name="existingCustomer">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sourceChannel">How did you find us?</label>
+            <select id="sourceChannel" name="sourceChannel">
+              <option>WhatsApp</option>
+              <option>Google Search</option>
+              <option>Google Maps</option>
+              <option>Justdial</option>
+              <option>Reference</option>
+              <option>Instagram</option>
+              <option>Facebook</option>
+              <option>Existing Customer</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <p class="opt" style="margin-top:.7rem;font-size:.9rem">Site/issue photos: attach them directly inside WhatsApp after tapping <strong>Send on WhatsApp</strong>.</p>
         </div>
 
         <div class="field">
@@ -207,9 +299,12 @@
             <div><dt>Customer</dt><dd id="r-name"></dd></div>
             <div><dt>Phone</dt><dd id="r-phone"></dd></div>
             <div><dt>Date and time</dt><dd id="r-date"></dd></div>
-            <div id="r-service-row" hidden><dt>Service type</dt><dd id="r-service"></dd></div>
+            <div id="r-required-row" hidden><dt>Service required</dt><dd id="r-required"></dd></div>
+            <div id="r-service-row" hidden><dt>Service requirement type</dt><dd id="r-service"></dd></div>
             <div id="r-slot-row" hidden><dt>Date &amp; time slot</dt><dd id="r-slot"></dd></div>
-            <div id="r-location-row" hidden><dt>Service location</dt><dd id="r-location"></dd></div>
+            <div id="r-location-row" hidden><dt>Address / Map location</dt><dd id="r-location"></dd></div>
+            <div id="r-area-row" hidden><dt>Area service code</dt><dd id="r-area"></dd></div>
+            <div id="r-meta-row" hidden><dt>Booking preferences</dt><dd id="r-meta"></dd></div>
             <div class="amount" id="r-amount-row"><dt>Amount</dt><dd id="r-amount"></dd></div>
 
             <div class="wide" id="r-details-row"><dt id="r-details-label"></dt><dd id="r-details"></dd></div>
@@ -299,12 +394,27 @@
       $("r-phone").textContent = d.customerPhone;
          $("r-date").textContent = new Date(d.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "long", timeStyle: "short" });
       const isTicket = d.docType === "TICKET";
+      $("r-required-row").hidden = !isTicket || !d.serviceRequired;
+      $("r-required").textContent = d.serviceRequired || "";
       $("r-service-row").hidden = !isTicket || !d.serviceType;
       $("r-service").textContent = d.serviceType || "";
-      $("r-slot-row").hidden = !isTicket || (!d.dateSlot && !d.timeSlot);
-      $("r-slot").textContent = [d.dateSlot, d.timeSlot].filter(Boolean).join(" · ");
+      const formattedDate = d.dateSlot && /^\d{4}-\d{2}-\d{2}$/.test(d.dateSlot)
+        ? d.dateSlot.split("-").reverse().join("/")
+        : d.dateSlot;
+      $("r-slot-row").hidden = !isTicket || (!formattedDate && !d.timeSlot);
+      $("r-slot").textContent = [formattedDate, d.timeSlot].filter(Boolean).join(" · ");
       $("r-location-row").hidden = !isTicket || !d.location;
       $("r-location").textContent = d.location || "";
+      $("r-area-row").hidden = !isTicket || !d.areaCode;
+      $("r-area").textContent = d.areaCode || "";
+      const meta = [
+        d.paymentMethod ? `Pay: ${d.paymentMethod}` : null,
+        d.visitAck ? `₹413 Ack: ${d.visitAck}` : null,
+        d.existingCustomer ? `Existing: ${d.existingCustomer}` : null,
+        d.sourceChannel ? `Via: ${d.sourceChannel}` : null,
+      ].filter(Boolean).join(" · ");
+      $("r-meta-row").hidden = !isTicket || !meta;
+      $("r-meta").textContent = meta;
       $("r-amount-row").hidden = !d.amount;
 
       $("r-amount").textContent = d.amount ? formatInr(d.amount) : "";
