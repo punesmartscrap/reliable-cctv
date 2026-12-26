@@ -1220,10 +1220,18 @@
           .replace(/[\s().-]/g, '')
           .replace(/^(?:\+91|91(?=\d{10}$)|0(?=\d{10}$))/, '');
 
-        if (!data.name.trim() || !/^[6-9]\d{9}$/.test(cleanPhone) || !data.serviceRequired || !data.serviceType || !data.location.trim()) {
-          err.textContent = 'Please complete all required fields (*) with a valid 10-digit Indian mobile number.';
+        const missing = [];
+        if (!String(data.name || '').trim()) missing.push('Full Name');
+        if (!/^[6-9]\d{9}$/.test(cleanPhone)) missing.push('10-digit Indian Mobile (starts with 6–9)');
+        if (!String(data.serviceRequired || '').trim()) missing.push('Service Required');
+        if (!String(data.serviceType || '').trim()) missing.push('Requirement Type');
+        if (!String(data.location || '').trim()) missing.push('Address / Map Location');
+
+        if (missing.length) {
+          err.textContent = `Please check: ${missing.join(', ')}.`;
           err.classList.remove('hidden');
           return;
+        }
         data.mobile = cleanPhone;
         }
         const payload = {
