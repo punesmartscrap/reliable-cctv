@@ -1,181 +1,758 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#15231f">
-  <meta name="description" content="Create tickets, quotations, invoices and challans for Reliable CCTV & Networks and send them on WhatsApp.">
-  <title>Reliable CCTV &amp; Networks: documents and tickets</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315231f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f0ede2' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23dd6b35'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Barlow:wght@400;500;600;700&display=swap">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Reliable CCTV &amp; Networks (RCN) — See More. Secure Better. | Pimpri Chinchwad, Pune</title>
+  <meta name="description" content="Reliable CCTV &amp; Networks (RCN) in Pimpri Chinchwad, Pune — Professional 4K ColorVu AI CCTV installation, IP surveillance, structured networking, maintenance, and AMC services." />
+  <meta name="theme-color" content="#080A0B" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Reliable CCTV & Networks (RCN) — See More. Secure Better." />
+  <meta property="og:description" content="Professional CCTV surveillance, ColorVu AI cameras, networking & AMC services in Pimpri Chinchwad, Pune." />
+  <meta property="og:type" content="website" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080A0B'/%3E%3Cpath d='M32 10L50 18V31C50 43.5 42.3 53.2 32 57C21.7 53.2 14 43.5 14 31V18L32 10Z' fill='none' stroke='%23C9A45E' stroke-width='3'/%3E%3Cpath d='M24 32L30 38L41 26' fill='none' stroke='%2300D4FF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Cinzel + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080A0B',
+            graphite: '#15191B',
+            champagne: '#C9A45E',
+            metallic: '#E5CB91',
+            warmwhite: '#F5F2EA',
+            silver: '#A5AAAB',
+            cyanHud: '#00D4FF',
+            emeraldHud: '#00E5A0',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
     :root {
-      --ink: #15231f;
-      --ink-soft: #50605a;
-      --paper: #efeee6;
-      --sheet: #fbfaf5;
-      --rule: #c3c7bb;
-      --field: #7d8a83;
-      --signal: #dd6b35;
-      --error: #a5321b;
-      --wa: #176b45;
-      --mono: "B612 Mono", ui-monospace, monospace;
-      --body: "Barlow", "Noto Sans Devanagari", sans-serif;
+      --bg-obsidian: #080A0B;
+      --bg-graphite: #15191B;
+      --gold: #C9A45E;
+      --gold-light: #E5CB91;
+      --warm: #F5F2EA;
+      --silver: #A5AAAB;
+      --cyan: #00D4FF;
+      --emerald: #00E5A0;
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 500 1rem/1.45 var(--body); }
-    h1, h2, p, dl, dd, fieldset { margin: 0; padding: 0; }
-    fieldset { border: 0; min-width: 0; }
 
-    /* Camera view: the ID is a timestamp, so it is shown like a recorder's timecode */
-    .monitor { background: var(--ink); color: var(--paper); padding: 1.25rem; }
-    .brand { font-size: 1.25rem; font-weight: 700; line-height: 1.15; }
-    .view { position: relative; margin-top: 1.25rem; padding: 1.4rem 1rem 1.25rem; }
-    .view::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      --c: linear-gradient(var(--field) 0 0);
-      background:
-        var(--c) 0 0/20px 2px, var(--c) 0 0/2px 20px,
-        var(--c) 100% 0/20px 2px, var(--c) 100% 0/2px 20px,
-        var(--c) 0 100%/20px 2px, var(--c) 0 100%/2px 20px,
-        var(--c) 100% 100%/20px 2px, var(--c) 100% 100%/2px 20px;
-      background-repeat: no-repeat;
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-    .view-label { display: flex; align-items: center; gap: .5rem; font-size: .9rem; color: #c2cbc4; }
-    .dot { width: .6rem; height: .6rem; border-radius: 50%; background: var(--signal); animation: blink 2s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: .25; } }
-    .timecode { margin-top: .35rem; font: 700 clamp(1rem, 5.1vw, 1.5rem)/1.3 var(--mono); white-space: nowrap; }
 
-    main { padding: 1.5rem 1.25rem 3rem; max-width: 40rem; margin: 0 auto; }
-    form { display: grid; gap: 1.35rem; }
-    label, legend { display: block; padding: 0; margin-bottom: .4rem; font-weight: 600; }
-    .opt { font-weight: 400; color: var(--ink-soft); }
-
-    .types { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-    .types label { position: relative; margin: 0; }
-    .types input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-    .types span { display: flex; flex-direction: column; justify-content: center; min-height: 3.75rem; padding: .5rem .75rem; border: 1.5px solid var(--rule); border-radius: 4px; background: var(--sheet); line-height: 1.2; }
-    .types b { font: 700 .8rem/1.4 var(--mono); color: var(--ink-soft); }
-    .types input:hover + span { border-color: var(--ink); }
-    .types input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-    .types input:checked + span b { color: #f3a27d; }
-    .types input:focus-visible + span { outline: 3px solid var(--signal); outline-offset: 2px; }
-
-    .field input, .field select, .field textarea {
-      width: 100%; min-height: 3.1rem; padding: .7rem .8rem; font: inherit; color: inherit;
-      background: var(--sheet); border: 1.5px solid var(--field); border-radius: 4px; appearance: none;
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--warm);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
-    .field textarea { min-height: 7rem; resize: vertical; display: block; }
-    .field textarea.compact { min-height: 4.5rem; }
-    ::placeholder { color: #69766f; opacity: 1; }
-    .field :is(input, select, textarea):focus { outline: 3px solid var(--signal); outline-offset: 1px; border-color: var(--ink); }
-    .field [aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
-    .note-box { padding: .9rem 1rem; border: 1.5px solid var(--rule); border-radius: 4px; background: var(--sheet); }
-    .note-box summary { font-weight: 700; cursor: pointer; }
-    .note-box p { margin-top: .55rem; font-size: .92rem; }
-    .note-box .muted { color: var(--ink-soft); }
-    .err { margin-top: .35rem; color: var(--error); font-weight: 600; font-size: .95rem; }
-    .err:empty { display: none; }
 
-    .btn {
-      display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 3.4rem; padding: .7rem 1rem;
-      font: 700 1.05rem/1.2 var(--body); text-align: center; text-decoration: none; cursor: pointer;
-      color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 4px; transition: transform .12s;
+    /* Subtle dark architectural grid */
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(201, 164, 94, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+      background-size: 46px 46px;
     }
-    .btn:active { transform: translateY(2px); }
-    .btn:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
-    .btn:disabled { opacity: .65; cursor: progress; }
-    .btn-main { background: var(--signal); border-color: var(--signal); }
-    .btn-main:hover { background: #e67a46; border-color: #e67a46; }
-    .btn-wa { background: var(--wa); border-color: var(--wa); color: #fff; }
-    .btn-wa:hover { background: #115638; border-color: #115638; }
 
-    /* Generated document */
-    #result:focus { outline: none; }
-    .sheet { background: var(--sheet); border: 1.5px solid var(--rule); border-top: 6px solid var(--ink); padding: 1.25rem; animation: rise .35s ease-out; }
-    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-    .sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; }
-    .sheet h2 { font-size: 1.6rem; line-height: 1.15; }
-    .firm { font-weight: 600; }
-    .ref { margin: 1rem 0; padding: .8rem 0; border-block: 1.5px solid var(--ink); font: 700 clamp(1rem, 5vw, 1.4rem)/1.3 var(--mono); white-space: nowrap; }
-    .sheet dl { display: grid; gap: .85rem; }
-    .sheet dt { font-size: .9rem; color: var(--ink-soft); }
-    .sheet dd { font-weight: 600; overflow-wrap: anywhere; white-space: pre-wrap; }
-    .amount dd { font-size: 1.4rem; font-weight: 700; }
-    .sign { display: none; }
-    .status { margin-top: .9rem; color: var(--ink-soft); }
-    .status.local { padding: .75rem .9rem; color: var(--ink); background: #f8e0d2; border-radius: 4px; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-top: 1rem; }
-    .actions .btn-wa { grid-column: 1 / -1; }
-
-    @media (min-width: 56rem) {
-      .app { display: grid; grid-template-columns: minmax(22rem, 2fr) 3fr; min-height: 100vh; }
-      .monitor { padding: 3rem 2.5rem; }
-      .monitor-in { position: sticky; top: 3rem; }
-      .brand { font-size: 2.4rem; max-width: 9ch; }
-      .view { margin-top: 3rem; }
-      .timecode { font-size: 1.25rem; }
-      main { width: 100%; padding: 3rem 2.5rem; }
-      .types { grid-template-columns: repeat(3, 1fr); }
+    .glass-card {
+      background: rgba(21, 25, 27, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(201, 164, 94, 0.18);
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 
-    @page { size: A4; margin: 18mm; }
-    @media print {
-      body { background: #fff; }
-      .app { display: block; }
-      .monitor, form, .status, .actions { display: none !important; }
-      main { max-width: none; padding: 0; }
-      .sheet { border-width: 6px 0 0; padding: 1.5rem 0 0; background: #fff; animation: none; }
-      .sheet dl { grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; }
-      .sheet .wide { grid-column: 1 / -1; }
-      .sign { display: flex; justify-content: space-between; margin-top: 30mm; }
-      .sign span { width: 40%; padding-top: .4rem; border-top: 1px solid var(--ink); }
+    .hud-pill {
+      background: rgba(11, 16, 19, 0.88);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Hero Lens Animations */
+    @keyframes irisSlowSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes irisPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes orbitDrift {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-360deg); }
+    }
+    @keyframes recBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.25; }
+    }
+    @keyframes ledPulseRed {
+      0%, 100% { opacity: 0.95; filter: drop-shadow(0 0 6px #ef4444); }
+      50% { opacity: 0.4; filter: drop-shadow(0 0 2px #ef4444); }
+    }
+    @keyframes ledPulseCyan {
+      0%, 100% { opacity: 0.45; filter: drop-shadow(0 0 3px #00D4FF); }
+      50% { opacity: 1; filter: drop-shadow(0 0 8px #00D4FF); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes bboxPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .iris-ring-spin {
+      transform-origin: 150px 150px;
+      animation: irisSlowSpin 28s linear infinite;
+    }
+    .iris-core-breathe {
+      transform-origin: 150px 150px;
+      animation: irisPulse 4.6s ease-in-out infinite;
+    }
+    .orbit-ring {
+      transform-origin: 150px 150px;
+      animation: orbitDrift 40s linear infinite;
+    }
+    .rec-blink { animation: recBlink 1.25s steps(1, end) infinite; }
+    .led-red { animation: ledPulseRed 2.4s ease-in-out infinite; }
+    .led-cyan { animation: ledPulseCyan 2.4s ease-in-out infinite 1.2s; }
+    .ai-bbox { animation: bboxPulse 2s ease-in-out infinite; }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* AI Night Vision active state */
+    #hero-lens-stage.night-mode #lens-glass-glow {
+      filter: hue-rotate(14deg) brightness(1.25) saturate(1.4);
+    }
+    #hero-lens-stage.night-mode .led-cyan {
+      animation-duration: 1.0s;
+    }
+
+    /* Comparison Slider */
+    .compare-container {
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      overflow: hidden;
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #00D4FF;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.9), 0 0 24px rgba(0, 212, 255, 0.45);
+      pointer-events: none;
+      z-index: 30;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: #0B1216;
+      border: 2px solid #00D4FF;
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #00D4FF;
+      pointer-events: none;
+      z-index: 31;
+    }
+
+    /* Range slider styling */
+    input[type="range"].rcn-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #242B2F;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].rcn-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #C9A45E;
+      border: 2px solid #080A0B;
+      box-shadow: 0 0 10px rgba(201, 164, 94, 0.55);
+      cursor: pointer;
+    }
+
+    /* Accordion smooth toggle */
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.25s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-body {
+      max-height: 280px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Floating WhatsApp FAB cleanly positioned above mobile bottom bar */
+    #floating-wa {
+      position: fixed;
+      right: 16px;
+      bottom: 84px;
+      z-index: 40;
+    }
+    @media (min-width: 768px) {
+      #floating-wa {
+        bottom: 24px;
+        right: 24px;
+      }
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .iris-ring-spin, .iris-core-breathe, .orbit-ring, .rec-blink,
+      .led-red, .led-cyan, .marquee-track, .ai-bbox {
+        animation: none !important;
+      }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
-<body>
-  <div class="app">
-    <header class="monitor">
-      <div class="monitor-in">
-        <h1 class="brand">Reliable CCTV &amp; Networks</h1>
-        <div class="view" id="view">
-          <p class="view-label"><i class="dot"></i>ID if generated now, India time</p>
-          <p class="timecode" id="live">RC-TKT-······-······</p>
+
+<body class="bg-obsidian text-warmwhite antialiased pb-24 md:pb-0 selection:bg-champagne selection:text-obsidian">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[90] px-5 py-2.5 rounded-lg bg-graphite border border-champagne/60 text-warmwhite text-xs sm:text-sm shadow-2xl opacity-0 pointer-events-none transition-all duration-300 text-center max-w-[90vw]" role="status" aria-live="polite"></div>
+
+  <!-- ============================================================
+       1. STICKY HEADER & MOBILE DRAWER
+  ============================================================ -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/92 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo (SVG default or optional drop-in logo.png via RCN_CONFIG.logoPath) -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div id="brand-logo-wrap" class="relative w-10 h-10 rounded-xl bg-[#0D1E24] border border-cyanHud/40 flex items-center justify-center shadow-[0_0_14px_rgba(0,212,255,0.18)] overflow-hidden">
+          <svg id="brand-logo-svg" class="w-5 h-5 text-cyanHud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emeraldHud border-2 border-obsidian"></span>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm sm:text-base font-extrabold tracking-wide text-warmwhite">
+            RELIABLE <span class="text-cyanHud">CCTV</span>
+          </div>
+          <div class="text-[9px] sm:text-[10px] font-mono tracking-[0.18em] text-silver uppercase">
+            &amp; NETWORKS &bull; PUNE
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium tracking-wider uppercase text-silver">
+        <a href="#compare" class="hover:text-cyanHud transition-colors">ColorVu AI</a>
+        <a href="#estimator" class="hover:text-champagne transition-colors">Storage Estimator</a>
+        <a href="#amc-tracker" class="hover:text-champagne transition-colors">AMC Reminder</a>
+        <a href="#troubleshooting" class="hover:text-champagne transition-colors">Quick Fix</a>
+        <a href="docs.html" class="hover:text-champagne transition-colors">Doc Desk</a>
+        <a href="#booking" class="px-4 py-2 rounded-lg bg-champagne text-obsidian font-bold hover:bg-metallic transition-colors">Book Site Visit</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="menu-btn" type="button" class="md:hidden w-10 h-10 rounded-lg bg-graphite border border-white/15 flex items-center justify-center text-warmwhite hover:border-cyanHud/50 transition-colors" aria-label="Open Navigation Menu" aria-expanded="false">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-[70] hidden">
+    <div id="drawer-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 inset-y-0 w-72 max-w-[82vw] bg-graphite border-l border-champagne/25 p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <span class="font-mono text-xs tracking-[0.2em] uppercase text-champagne">RCN Navigation</span>
+          <button id="close-drawer" type="button" class="w-9 h-9 rounded-lg border border-white/15 text-silver hover:text-warmwhite text-xl leading-none" aria-label="Close Menu">&times;</button>
+        </div>
+        <nav class="mt-6 flex flex-col gap-2 text-sm font-medium">
+          <a href="#hero" class="drawer-link py-3 px-3 rounded-lg hover:bg-obsidian text-warmwhite">Hero Lens HUD</a>
+          <a href="#compare" class="drawer-link py-3 px-3 rounded-lg hover:bg-obsidian text-cyanHud">Standard IR vs. ColorVu AI</a>
+          <a href="#estimator" class="drawer-link py-3 px-3 rounded-lg hover:bg-obsidian text-silver hover:text-champagne">Storage &amp; Camera Estimator</a>
+          <a href="#amc-tracker" class="drawer-link py-3 px-3 rounded-lg hover:bg-obsidian text-silver hover:text-champagne">AMC &amp; Service Reminder</a>
+          <a href="#troubleshooting" class="drawer-link py-3 px-3 rounded-lg hover:bg-obsidian text-silver hover:text-champagne">Quick Troubleshooting Hub</a>
+          <a href="docs.html" class="drawer-link py-3 px-3 rounded-lg hover:bg-obsidian text-champagne">Doc Desk (TKT / INV / QTN)</a>
+          <a href="#booking" class="drawer-link py-3 px-3 rounded-lg bg-champagne text-obsidian font-bold text-center mt-4">Book a Site Visit</a>
+        </nav>
+      </div>
+      <div class="pt-4 border-t border-white/10 text-[11px] font-mono text-silver leading-relaxed">
+        YOUR TRUST. OUR PRIDE. YOUR SECURITY.<br />
+        Pimpri Chinchwad, Pune
+      </div>
+    </aside>
+  </div>
+
+  <main class="pt-16">
+
+    <!-- ============================================================
+         2. TOP CAPABILITY STRIP & 3. HERO INTERACTIVE CAMERA LENS
+    ============================================================ -->
+    <section id="hero" class="relative cyber-grid overflow-hidden border-b border-white/10">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(0,212,255,0.08),transparent_58%)] pointer-events-none"></div>
+
+      <!-- Top Capability Strip -->
+      <div class="relative z-10 border-b border-white/10 bg-obsidian/60">
+        <div class="max-w-5xl mx-auto grid grid-cols-3 divide-x divide-white/10 text-center">
+          <div class="py-3.5 px-2">
+            <div class="text-sm sm:text-lg font-extrabold text-warmwhite">4K UHD</div>
+            <div class="text-[9px] sm:text-[10px] font-mono tracking-[0.16em] text-silver uppercase mt-0.5">ColorVu AI</div>
+          </div>
+          <div class="py-3.5 px-2">
+            <div class="text-sm sm:text-lg font-extrabold text-cyanHud">SITE SURVEY</div>
+            <div class="text-[9px] sm:text-[10px] font-mono tracking-[0.16em] text-silver uppercase mt-0.5">Planned First</div>
+          </div>
+          <div class="py-3.5 px-2">
+            <div class="text-sm sm:text-lg font-extrabold text-emeraldHud">24/7</div>
+            <div class="text-[9px] sm:text-[10px] font-mono tracking-[0.16em] text-silver uppercase mt-0.5">Rapid AMC</div>
+          </div>
         </div>
       </div>
-    </header>
 
-    <main>
-      <noscript>Turn on JavaScript in your browser to use this app.</noscript>
-      <form id="form" novalidate>
-        <fieldset>
-          <legend>Document type</legend>
-          <div class="types" id="types"></div>
-        </fieldset>
-        <div class="field">
-          <label for="customerName">Customer or party name</label>
-          <input id="customerName" name="customerName" autocomplete="off" autocapitalize="words" maxlength="120" aria-describedby="customerName-err" required>
-          <p class="err" id="customerName-err"></p>
+      <!-- Interactive Lens Stage -->
+      <div class="relative z-10 max-w-5xl mx-auto px-4 pt-8 pb-6 sm:pt-12 sm:pb-10">
+        <div class="text-center mb-6 sm:mb-8">
+          <p class="font-mono text-[10px] sm:text-xs tracking-[0.26em] uppercase text-champagne mb-2">Reliable CCTV &amp; Networks &bull; Pimpri Chinchwad, Pune</p>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-wide text-warmwhite">
+            SEE MORE. <span class="text-champagne">SECURE BETTER.</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs font-mono tracking-[0.18em] uppercase text-silver mt-2">
+            Your Trust. Our Pride. Your Security.
+          </p>
         </div>
-                <div class="field">
-          <label for="customerPhone">Phone number</label>
-          <input id="customerPhone" name="customerPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="18" placeholder="10 digits" aria-describedby="customerPhone-err" required>
-          <p class="err" id="customerPhone-err"></p>
+
+        <!-- Telemetry Top Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 max-w-md sm:max-w-lg mx-auto mb-2 px-1">
+          <div class="hud-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 text-[10px] sm:text-xs font-mono tracking-wider text-warmwhite">
+            <span class="w-2 h-2 rounded-full bg-red-500 rec-blink"></span>
+            REC 4K &bull; 60 FPS
+          </div>
+          <button id="ai-night-toggle" type="button" class="hud-pill rounded-full px-3.5 py-1.5 text-[10px] sm:text-xs font-mono tracking-wider text-cyanHud hover:bg-cyanHud/15 transition-colors flex items-center gap-1.5 border-cyanHud/50">
+            <span id="night-dot" class="w-1.5 h-1.5 rounded-full bg-cyanHud"></span>
+            AI NIGHT VISION
+          </button>
         </div>
-        <div id="ticket-fields" hidden>
-          <details class="note-box" style="margin-bottom:1.1rem">
-            <summary>Service Registration Info &amp; Rules (PCMC / Pune)</summary>
-            <p><strong>Areas:</strong> Akurdi, Nigdi, Wakad, Ravet, Hinjawadi, Tathawade, Moshi &amp; nearby.</p>
-            <p><strong>How it works:</strong> Submit form &rarr; ID generated &rarr; Share on WhatsApp &rarr; Slot &amp; technician assigned after payment confirmation.</p>
-            <p class="muted">Registration only; slot is not guaranteed until confirmed. Inspection, spares, or repair charges are communicated after diagnosis.</p>
-          </details>
-          <div class="field" style="margin-bottom:1.1rem">
-            <label for="serviceRequired">Service required</label>
-            <select id="serviceRequired" name="serviceRequired">
+
+        <!-- Circular Multi-Layered CCTV Lens Graphic -->
+        <div id="hero-lens-stage" class="relative max-w-[320px] sm:max-w-[390px] mx-auto aspect-square flex items-center justify-center touch-none cursor-crosshair select-none" aria-label="Interactive RCN CCTV Camera Lens">
+          <svg viewBox="0 0 300 300" class="w-full h-full drop-shadow-[0_24px_45px_rgba(0,0,0,0.85)]" fill="none">
+            <defs>
+              <radialGradient id="outerBarrel" cx="45%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#283138" />
+                <stop offset="55%" stop-color="#11161A" />
+                <stop offset="100%" stop-color="#07090B" />
+              </radialGradient>
+              <radialGradient id="innerRing" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#1A242B" />
+                <stop offset="75%" stop-color="#0B1014" />
+                <stop offset="100%" stop-color="#050708" />
+              </radialGradient>
+              <radialGradient id="lensGlass" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.45" />
+                <stop offset="35%" stop-color="#0D3A46" stop-opacity="0.88" />
+                <stop offset="75%" stop-color="#071318" />
+                <stop offset="100%" stop-color="#030506" />
+              </radialGradient>
+            </defs>
+
+            <circle class="orbit-ring" cx="150" cy="150" r="144" stroke="#00D4FF" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="14 18" />
+            <circle cx="150" cy="150" r="134" stroke="#C9A45E" stroke-opacity="0.22" stroke-width="1" />
+            <circle cx="150" cy="150" r="126" fill="url(#outerBarrel)" stroke="#2F3B42" stroke-width="2" />
+            <circle cx="150" cy="150" r="118" stroke="#00D4FF" stroke-opacity="0.22" stroke-width="1" />
+
+            <!-- Alternating Red / Cyan IR & Status LED Ring -->
+            <g>
+              <circle class="led-red" cx="150" cy="54" r="4.5" fill="#EF4444" />
+              <circle class="led-cyan" cx="198" cy="67" r="3.5" fill="#00D4FF" />
+              <circle class="led-red" cx="233" cy="102" r="4.5" fill="#EF4444" />
+              <circle class="led-cyan" cx="246" cy="150" r="3.5" fill="#00D4FF" />
+              <circle class="led-red" cx="233" cy="198" r="4.5" fill="#EF4444" />
+              <circle class="led-cyan" cx="198" cy="233" r="3.5" fill="#00D4FF" />
+              <circle class="led-red" cx="150" cy="246" r="4.5" fill="#EF4444" />
+              <circle class="led-cyan" cx="102" cy="233" r="3.5" fill="#00D4FF" />
+              <circle class="led-red" cx="67" cy="198" r="4.5" fill="#EF4444" />
+              <circle class="led-cyan" cx="54" cy="150" r="3.5" fill="#00D4FF" />
+              <circle class="led-red" cx="67" cy="102" r="4.5" fill="#EF4444" />
+              <circle class="led-cyan" cx="102" cy="67" r="3.5" fill="#00D4FF" />
+            </g>
+
+            <!-- Inner Lens Barrel (tracks pointer) -->
+            <g id="lens-gimbal" style="transition: transform 0.14s ease-out;">
+              <circle cx="150" cy="150" r="76" fill="url(#innerRing)" stroke="#384750" stroke-width="1.5" />
+              <circle cx="150" cy="150" r="64" stroke="#00D4FF" stroke-opacity="0.35" stroke-width="1" />
+              <g id="lens-glass-glow">
+                <circle cx="150" cy="150" r="54" fill="url(#lensGlass)" stroke="#00D4FF" stroke-opacity="0.6" stroke-width="1.2" />
+                <g class="iris-ring-spin">
+                  <g class="iris-core-breathe" opacity="0.88">
+                    <path d="M150 150 L150 112 L182 126 Z" fill="#0E171D" stroke="#4D6674" stroke-width="0.9" />
+                    <path d="M150 150 L182 126 L186 164 Z" fill="#0A1217" stroke="#4D6674" stroke-width="0.9" />
+                    <path d="M150 150 L186 164 L154 188 Z" fill="#0E171D" stroke="#4D6674" stroke-width="0.9" />
+                    <path d="M150 150 L154 188 L118 174 Z" fill="#0A1217" stroke="#4D6674" stroke-width="0.9" />
+                    <path d="M150 150 L118 174 L114 136 Z" fill="#0E171D" stroke="#4D6674" stroke-width="0.9" />
+                    <path d="M150 150 L114 136 L150 112 Z" fill="#0A1217" stroke="#4D6674" stroke-width="0.9" />
+                  </g>
+                </g>
+                <circle cx="150" cy="150" r="14" fill="#041016" stroke="#00D4FF" stroke-opacity="0.7" stroke-width="1" />
+                <circle cx="145" cy="144" r="5" fill="#7DEFFF" fill-opacity="0.75" />
+                <ellipse cx="132" cy="126" rx="18" ry="7" transform="rotate(-32 132 126)" fill="#FFFFFF" fill-opacity="0.16" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Telemetry Bottom Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 max-w-md sm:max-w-lg mx-auto mt-2 px-1">
+          <div class="hud-pill rounded-lg px-3.5 py-2 flex items-center gap-2 text-[10px] sm:text-xs font-mono tracking-wider text-emeraldHud border-emeraldHud/35">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+            <span id="obj-lock-text">OBJ_LOCK: ACTIVE</span>
+          </div>
+          <div class="hud-pill rounded-lg px-3.5 py-2 text-[10px] sm:text-xs font-mono tracking-wider text-silver border-white/15">
+            <span id="az-el-readout">AZ: 0.0&deg; | EL: 0.0&deg;</span>
+          </div>
+        </div>
+
+        <!-- Hero CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
+          <a href="#booking" class="w-full sm:w-auto text-center px-7 py-3.5 rounded-lg bg-champagne text-obsidian text-xs font-bold tracking-[0.18em] uppercase hover:bg-metallic transition-colors">
+            Book a Site Visit
+          </a>
+          <a href="#estimator" class="w-full sm:w-auto text-center px-7 py-3.5 rounded-lg border border-champagne/45 text-warmwhite text-xs font-semibold tracking-[0.18em] uppercase hover:border-metallic hover:text-metallic transition-colors">
+            Calculate Storage
+          </a>
+        </div>
+      </div>
+
+      <!-- Active Brands Marquee -->
+      <div class="marquee-wrap overflow-hidden border-t border-white/10 bg-obsidian/85 py-3">
+        <div id="brand-marquee-track" class="marquee-track font-mono text-xs tracking-[0.2em] text-silver/90"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. ANIMATION 2: STANDARD IR VS. 4K AI COLORVU COMPARISON
+    ============================================================ -->
+    <section id="compare" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="font-mono text-[10px] sm:text-xs tracking-[0.24em] uppercase text-cyanHud mb-3">Optical Comparison</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-wide text-warmwhite mb-4">
+          Standard IR vs. 4K AI <span class="text-cyanHud">ColorVu</span>
+        </h2>
+        <p class="text-sm sm:text-base text-silver leading-relaxed">
+          Drag the comparison slider to see how F1.0 aperture ColorVu sensors capture full-color details, license plates, and AI bounding-box targets in near-total darkness.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-6 border border-cyanHud/25 shadow-2xl">
+        <div id="compare-box" class="compare-container rounded-xl aspect-[16/10] sm:aspect-[16/9] bg-[#0B0E11] border border-white/10 cursor-ew-resize" aria-label="Interactive comparison slider between Standard IR and 4K AI ColorVu">
+
+          <!-- RIGHT / BASE LAYER: 4K AI COLORVU • LIVE -->
+          <div class="absolute inset-0 bg-gradient-to-b from-[#07151C] via-[#0B1F2A] to-[#081217]">
+            <div class="absolute inset-x-0 top-[18%] h-[50%] flex justify-center gap-6 px-8 opacity-90">
+              <div class="w-[34%] h-full bg-[#122632] border border-cyanHud/20 rounded-sm p-3 flex items-center justify-center">
+                <div class="w-full h-[55%] bg-gradient-to-br from-amber-300/90 to-orange-500/70 shadow-[0_0_24px_rgba(251,191,36,0.45)] rounded-sm"></div>
+              </div>
+              <div class="w-[34%] h-full bg-[#122632] border border-cyanHud/20 rounded-sm p-3 flex items-center justify-center">
+                <div class="w-full h-[55%] bg-gradient-to-br from-cyan-300/80 to-sky-500/60 shadow-[0_0_24px_rgba(56,189,248,0.4)] rounded-sm"></div>
+              </div>
+            </div>
+
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded bg-[#07222B]/90 border border-cyanHud/60 text-[9px] sm:text-[10px] font-mono tracking-wider text-cyanHud z-10">
+              4K AI COLORVU &bull; LIVE
+            </div>
+
+            <!-- Green HUMAN • 99.4% Bounding Box -->
+            <div class="absolute left-[26%] bottom-[16%] w-[16%] h-[46%] flex flex-col items-center justify-end">
+              <div class="ai-bbox relative w-full h-full border-2 border-emeraldHud bg-emeraldHud/5 flex flex-col items-center justify-end pb-2">
+                <span class="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 bg-emeraldHud text-obsidian font-mono font-bold text-[8px] sm:text-[10px] rounded-sm">
+                  HUMAN &bull; 99.4%
+                </span>
+                <div class="w-[46%] aspect-square rounded-full bg-[#F5F2EA] mb-1"></div>
+                <div class="w-[54%] h-[50%] rounded-t-xl bg-emeraldHud"></div>
+              </div>
+            </div>
+
+            <!-- Cyan VEHICLE • PLATE OK Bounding Box -->
+            <div class="absolute right-[10%] bottom-[18%] w-[34%] h-[34%] flex items-end justify-center">
+              <div class="ai-bbox relative w-full h-full border-2 border-cyanHud bg-cyanHud/5 flex flex-col items-center justify-end p-2">
+                <span class="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 bg-cyanHud text-obsidian font-mono font-bold text-[8px] sm:text-[10px] rounded-sm">
+                  VEHICLE &bull; PLATE OK
+                </span>
+                <div class="w-[62%] h-[36%] rounded-t-xl bg-sky-400"></div>
+                <div class="w-[88%] h-[42%] rounded-md bg-sky-500 flex items-center justify-start px-2">
+                  <div class="w-4 h-2 bg-warmwhite rounded-sm"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEFT / CLIPPED LAYER: STANDARD B&W IR -->
+          <div id="ir-layer" class="absolute inset-0 bg-gradient-to-b from-[#131517] via-[#1C1F22] to-[#111315]" style="clip-path: inset(0 50% 0 0);">
+            <div class="absolute inset-x-0 top-[18%] h-[50%] flex justify-center gap-6 px-8 opacity-65">
+              <div class="w-[34%] h-full bg-[#2B2F33] border border-white/10 rounded-sm p-3 flex items-center justify-center">
+                <div class="w-full h-[55%] bg-[#6C7278]/60 rounded-sm"></div>
+              </div>
+              <div class="w-[34%] h-full bg-[#2B2F33] border border-white/10 rounded-sm p-3 flex items-center justify-center">
+                <div class="w-full h-[55%] bg-[#6C7278]/60 rounded-sm"></div>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 border border-white/25 text-[9px] sm:text-[10px] font-mono tracking-wider text-silver z-10">
+              STANDARD B&amp;W IR
+            </div>
+            <div class="absolute left-[26%] bottom-[16%] w-[16%] h-[46%] flex flex-col items-center justify-end pb-2 opacity-60">
+              <div class="w-[46%] aspect-square rounded-full bg-[#686E74] mb-1"></div>
+              <div class="w-[54%] h-[50%] rounded-t-xl bg-[#4E5358]"></div>
+            </div>
+            <div class="absolute right-[10%] bottom-[18%] w-[34%] h-[34%] flex flex-col items-center justify-end p-2 opacity-55">
+              <div class="w-[62%] h-[36%] rounded-t-xl bg-[#50555B]"></div>
+              <div class="w-[88%] h-[42%] rounded-md bg-[#3D4247]"></div>
+            </div>
+          </div>
+
+          <div id="compare-divider" class="compare-divider" style="left: 50%;"></div>
+          <div id="compare-handle" class="compare-handle" style="left: 50%;">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3M16 9l3 3-3 3M5 12h14" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 mt-4 mb-4 text-[11px] font-mono tracking-wider text-silver">
+          <span class="w-2 h-2 rounded-full bg-emeraldHud rec-blink shrink-0"></span>
+          <span>AI ENGINE: HUMAN &amp; VEHICLE DETECTION ACTIVE</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" data-compare-pos="0" class="compare-btn py-2.5 px-2 rounded-lg border border-white/15 bg-obsidian text-[11px] sm:text-xs font-medium text-silver hover:border-cyanHud/50 hover:text-warmwhite transition-colors">
+            Full B&amp;W IR
+          </button>
+          <button type="button" data-compare-pos="50" class="compare-btn py-2.5 px-2 rounded-lg border border-cyanHud bg-cyanHud/15 text-[11px] sm:text-xs font-semibold text-cyanHud transition-colors">
+            Split Compare
+          </button>
+          <button type="button" data-compare-pos="100" class="compare-btn py-2.5 px-2 rounded-lg border border-white/15 bg-obsidian text-[11px] sm:text-xs font-medium text-silver hover:border-cyanHud/50 hover:text-warmwhite transition-colors">
+            Full ColorVu AI
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. INTERACTIVE STORAGE & CAMERA ESTIMATOR
+    ============================================================ -->
+    <section id="estimator" class="py-16 px-4 sm:px-6 max-w-5xl mx-auto border-t border-white/10">
+      <div class="mb-8">
+        <p class="font-mono text-[10px] sm:text-xs tracking-[0.24em] uppercase text-champagne mb-2">Interactive Planning Tool</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-warmwhite mb-3">Storage &amp; Camera Estimator</h2>
+        <p class="text-sm text-silver max-w-2xl">Pick a quick preset or adjust the slider to estimate surveillance hard drive capacity before booking a site survey.</p>
+      </div>
+
+      <!-- Quick Preset Buttons -->
+      <div class="flex flex-wrap gap-2.5 mb-5">
+        <button type="button" class="est-preset px-4 py-2 rounded-lg bg-graphite border border-champagne/40 text-xs font-mono text-warmwhite hover:bg-champagne hover:text-obsidian transition-colors" data-prop="Home / Flat / Bungalow" data-cams="4" data-res="4" data-days="15">4-Ch Home</button>
+        <button type="button" class="est-preset px-4 py-2 rounded-lg bg-graphite border border-champagne/40 text-xs font-mono text-warmwhite hover:bg-champagne hover:text-obsidian transition-colors" data-prop="Shop / Showroom" data-cams="8" data-res="4" data-days="15">8-Ch Shop</button>
+        <button type="button" class="est-preset px-4 py-2 rounded-lg bg-graphite border border-champagne/40 text-xs font-mono text-warmwhite hover:bg-champagne hover:text-obsidian transition-colors" data-prop="Office / Clinic" data-cams="16" data-res="4" data-days="30">16-Ch Office</button>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <label for="est-property" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Property Type</label>
+            <select id="est-property" class="w-full rounded-lg bg-obsidian border border-white/15 text-warmwhite px-4 py-3 text-sm focus:border-champagne outline-none">
+              <option>Home / Flat / Bungalow</option>
+              <option>Shop / Showroom</option>
+              <option>Office / Clinic</option>
+              <option>Warehouse / Industrial</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-mono uppercase tracking-wider mb-2">
+              <span class="text-silver">Number of Cameras</span>
+              <span id="est-cam-val" class="text-champagne font-bold">4 Cameras</span>
+            </div>
+            <input id="est-cams" type="range" min="1" max="32" step="1" value="4" class="rcn-range" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="est-res" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Resolution</label>
+              <select id="est-res" class="w-full rounded-lg bg-obsidian border border-white/15 text-warmwhite px-3 py-3 text-sm focus:border-champagne outline-none">
+                <option value="2">2MP Full HD</option>
+                <option value="4" selected>4MP ColorVu</option>
+                <option value="8">4K 8MP</option>
+              </select>
+            </div>
+            <div>
+              <label for="est-days" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Recording Days</label>
+              <select id="est-days" class="w-full rounded-lg bg-obsidian border border-white/15 text-warmwhite px-3 py-3 text-sm focus:border-champagne outline-none">
+                <option value="7">7 Days</option>
+                <option value="15" selected>15 Days</option>
+                <option value="30">30 Days</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-obsidian/90 border border-champagne/30 rounded-xl p-6 text-center">
+          <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-silver mb-2">Approx. HDD Storage Needed</p>
+          <div id="est-result" class="text-4xl sm:text-5xl font-extrabold text-champagne mb-1">1.3 TB</div>
+          <p id="est-rec-drive" class="text-xs font-mono text-cyanHud mb-5">Recommended: 2 TB Surveillance HDD</p>
+          <button id="est-wa-btn" type="button" class="w-full py-3.5 px-4 rounded-lg bg-emeraldHud text-obsidian text-xs font-bold tracking-[0.12em] uppercase hover:opacity-90 transition-opacity">
+            Send Estimate on WhatsApp
+          </button>
+          <p class="text-[10px] text-silver/70 mt-3">*Estimate assumes H.265 compression. Final sizing confirmed during site survey.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. AMC & SERVICE HEALTH REMINDER
+    ============================================================ -->
+    <section id="amc-tracker" class="py-16 px-4 sm:px-6 max-w-5xl mx-auto border-t border-white/10">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div class="max-w-lg">
+          <p class="font-mono text-[10px] sm:text-xs tracking-[0.24em] uppercase text-emeraldHud mb-2">Returning Client Utility</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-warmwhite mb-3">AMC &amp; Service Health Reminder</h2>
+          <p class="text-sm text-silver leading-relaxed mb-5">
+            Save your CCTV installation date locally on your device to track your next recommended 6-month preventive maintenance check.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input id="amc-date-input" type="date" class="rounded-lg bg-obsidian border border-white/20 text-warmwhite px-4 py-3 text-sm focus:border-champagne outline-none" />
+            <button id="amc-save-btn" type="button" class="px-6 py-3 rounded-lg bg-champagne text-obsidian text-xs font-bold tracking-[0.16em] uppercase hover:bg-metallic transition-colors">
+              Save Reminder
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-obsidian/90 border border-white/10 rounded-xl p-6 min-w-[260px] text-center">
+          <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-silver mb-2">Next Recommended Check</p>
+          <div id="amc-next-date" class="text-2xl font-bold text-warmwhite mb-1">Not Set Yet</div>
+          <p id="amc-status-note" class="text-xs text-silver mb-4">Enter your install date to track.</p>
+          <button id="amc-wa-btn" type="button" class="w-full py-2.5 px-4 rounded-lg border border-champagne/50 text-metallic text-xs font-semibold tracking-wider uppercase hover:bg-champagne/10 transition-colors">
+            Book Service Slot
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. QUICK TROUBLESHOOTING HUB
+    ============================================================ -->
+    <section id="troubleshooting" class="py-16 px-4 sm:px-6 max-w-5xl mx-auto border-t border-white/10">
+      <div class="mb-8">
+        <p class="font-mono text-[10px] sm:text-xs tracking-[0.24em] uppercase text-champagne mb-2">Self-Help Guide</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-warmwhite">Quick Troubleshooting Hub</h2>
+      </div>
+      <div class="space-y-3">
+        <div class="faq-item glass-card rounded-xl overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-6 py-4 flex items-center justify-between text-left font-semibold text-warmwhite">
+            <span>Camera Showing No Video?</span>
+            <svg class="faq-chevron w-5 h-5 text-champagne transition-transform shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-body px-6 text-sm text-silver leading-relaxed">
+            <p class="pb-5">Check the camera power adapter (SMPS) LED indicator first. If power is on, inspect the BNC/RJ45 connector for loose contact or moisture. If the issue persists, book an RCN technician visit.</p>
+          </div>
+        </div>
+        <div class="faq-item glass-card rounded-xl overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-6 py-4 flex items-center justify-between text-left font-semibold text-warmwhite">
+            <span>NVR / DVR Beeping Continuously?</span>
+            <svg class="faq-chevron w-5 h-5 text-champagne transition-transform shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-body px-6 text-sm text-silver leading-relaxed">
+            <p class="pb-5">Continuous beeping usually signals a Hard Drive (HDD) error, disk full/uninitialized state, or a disconnected camera alarm. Open the recorder menu &rarr; Storage &rarr; HDD Status to verify health.</p>
+          </div>
+        </div>
+        <div class="faq-item glass-card rounded-xl overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-6 py-4 flex items-center justify-between text-left font-semibold text-warmwhite">
+            <span>Mobile App Showing Offline?</span>
+            <svg class="faq-chevron w-5 h-5 text-champagne transition-transform shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-body px-6 text-sm text-silver leading-relaxed">
+            <p class="pb-5">Confirm your Wi-Fi router has active internet and that the LAN cable from the router to the NVR/DVR is firmly clicked in with blinking port lights. Restart the router once and wait 2 minutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         8. SMART SITE-VISIT BOOKING FORM (Netlify + Google Form + WA)
+    ============================================================ -->
+    <section id="booking" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto border-t border-white/10">
+      <div class="mb-8 text-center">
+        <p class="font-mono text-[10px] sm:text-xs tracking-[0.24em] uppercase text-champagne mb-2">Mandatory Survey First</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-warmwhite mb-3">Book a Site Visit in Pune</h2>
+        <p class="text-sm text-silver">Generate a booking reference ID and send your enquiry directly to our team.</p>
+      </div>
+
+      <form id="booking-form" name="rcn-site-visit" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="glass-card rounded-2xl p-6 sm:p-8 space-y-5" novalidate>
+        <input type="hidden" name="form-name" value="rcn-site-visit" />
+        <p class="hidden"><label>Leave blank: <input name="bot-field" /></label></p>
+        <input type="hidden" id="bf-ref-hidden" name="reference_id" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="bf-name" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Full Name *</label>
+            <input id="bf-name" name="name" type="text" required class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none" placeholder="Your Name" />
+          </div>
+          <div>
+            <label for="bf-mobile" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">10-Digit Mobile *</label>
+            <input id="bf-mobile" name="mobile" type="tel" maxlength="10" required class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none" placeholder="7058047512" />
+          </div>
+        </div>
+
+       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="bf-service-req" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Service Required *</label>
+            <select id="bf-service-req" name="serviceRequired" class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none">
               <option>Inspection &amp; Slot Confirmation</option>
               <option>CCTV Installation</option>
               <option>CCTV Maintenance / Repair</option>
@@ -195,9 +772,9 @@
               <option>Storage &amp; Logistics</option>
             </select>
           </div>
-          <div class="field" style="margin-bottom:1.1rem">
-            <label for="serviceType">Service requirement type</label>
-            <select id="serviceType" name="serviceType">
+          <div>
+            <label for="bf-service" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Requirement Type *</label>
+            <select id="bf-service" name="serviceType" required class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none">
               <option>Slot Booking And Site Survey</option>
               <option>Emergency Breakdown</option>
               <option>Service Request</option>
@@ -216,48 +793,43 @@
               <option>Other</option>
             </select>
           </div>
-          <div class="field" style="margin-bottom:1.1rem">
-            <label for="dateSlot">Date slot</label>
-            <input id="dateSlot" name="dateSlot" type="date">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div>
+            <label for="bf-date" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Date Slot</label>
+            <input id="bf-date" name="dateSlot" type="date" class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none" />
           </div>
-          <div class="field" style="margin-bottom:1.1rem">
-            <label for="timeSlot">Preferred visit time</label>
-            <input id="timeSlot" name="timeSlot" placeholder="e.g. 2:00 PM - 3:00 PM" maxlength="40">
+          <div>
+            <label for="bf-time" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Time Slot</label>
+            <input id="bf-time" name="timeSlot" type="text" placeholder="e.g. 2:00 PM - 3:00 PM" class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none" />
           </div>
-          <div class="field" style="margin-bottom:1.1rem">
-            <label for="location">Address / Map location</label>
-            <textarea id="location" name="location" class="compact" placeholder="e.g. Akurdi, street, landmark, or Maps link" maxlength="250"></textarea>
+          <div>
+            <label for="bf-area" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Area Code</label>
+            <input id="bf-area" name="areaCode" type="text" placeholder="e.g. 411044 / PCMC-AKD" class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none" />
           </div>
-          <div class="field" style="margin-bottom:1.1rem">
-            <label for="areaCode">Area service code <span class="opt">(optional)</span></label>
-            <input id="areaCode" name="areaCode" placeholder="e.g. 411044 / PCMC-AKD" maxlength="30">
-          </div>
-          <div class="field" style="margin-bottom:1.1rem">
-            <label for="visitAck">&#8377;413 technician visit &amp; slot booking note (scheduled only after payment)</label>
-            <select id="visitAck" name="visitAck">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div>
+            <label for="bf-ack" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">&#8377;413 Visit Ack</label>
+            <select id="bf-ack" name="visitAck" class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none">
               <option value="Yes">Yes &mdash; I understand</option>
               <option value="No">No</option>
             </select>
           </div>
-          <div class="field" style="margin-bottom:1.1rem">
-            <label for="paymentMethod">Preferred payment method</label>
-            <select id="paymentMethod" name="paymentMethod">
+          <div>
+            <label for="bf-pay" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Payment Method</label>
+            <select id="bf-pay" name="paymentMethod" class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none">
               <option>Razorpay Link / UPI</option>
               <option>UPI QR</option>
               <option>Cash</option>
               <option>Bank Transfer / NEFT</option>
             </select>
           </div>
-          <div class="field" style="margin-bottom:1.1rem">
-            <label for="existingCustomer">Existing customer</label>
-            <select id="existingCustomer" name="existingCustomer">
-              <option value="No">No</option>
-              <option value="Yes">Yes</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="sourceChannel">How did you find us?</label>
-            <select id="sourceChannel" name="sourceChannel">
+          <div>
+            <label for="bf-source" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">How Did You Find Us?</label>
+            <select id="bf-source" name="sourceChannel" class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none">
               <option>WhatsApp</option>
               <option>Google Search</option>
               <option>Google Maps</option>
@@ -269,209 +841,393 @@
               <option>Other</option>
             </select>
           </div>
-          <p class="opt" style="margin-top:.7rem;font-size:.9rem">Site/issue photos: attach them directly inside WhatsApp after tapping <strong>Send on WhatsApp</strong>.</p>
         </div>
 
-        <div class="field">
-          <label for="amount">Amount in ₹ <span class="opt">(optional)</span></label>
-          <input id="amount" name="amount" type="number" inputmode="decimal" min="0" step="0.01" aria-describedby="amount-err">
-          <p class="err" id="amount-err"></p>
-        </div>
-        <div class="field">
-          <label for="details" id="details-label">Complaint details</label>
-          <textarea id="details" name="details" maxlength="1500" aria-describedby="details-err"></textarea>
-          <p class="err" id="details-err"></p>
-        </div>
         <div>
-          <button class="btn btn-main" id="submit">Generate ID &amp; Prepare WhatsApp</button>
-          <p class="err" id="form-err" role="alert"></p>
+          <label for="bf-address" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Address / Map Location in Pune *</label>
+          <textarea id="bf-address" name="location" rows="2" required class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none" placeholder="Locality, Landmark, Building, Pimpri Chinchwad / Pune"></textarea>
         </div>
+
+        <div>
+          <label for="bf-address" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Area / Address in Pune *</label>
+          <textarea id="bf-address" name="address" rows="2" required class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none" placeholder="Locality, Landmark, Building, Pimpri Chinchwad / Pune"></textarea>
+        </div>
+
+        <div>
+          <label for="bf-notes" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Notes (Optional)</label>
+          <input id="bf-notes" name="notes" type="text" class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none" placeholder="e.g. 4 ColorVu cameras, wiring check needed" />
+        </div>
+
+        <div id="bf-error" class="hidden p-3 rounded-lg bg-red-950/40 border border-red-400/50 text-red-200 text-xs"></div>
+
+        <button type="submit" class="w-full py-4 px-4 rounded-lg bg-champagne text-obsidian text-xs font-bold tracking-[0.18em] uppercase whitespace-nowrap hover:bg-metallic transition-colors">
+          Request Site Visit
+        </button>
       </form>
 
-      <section id="result" tabindex="-1" aria-labelledby="r-type" hidden>
-        <article class="sheet">
-          <div class="sheet-head">
-            <h2 id="r-type"></h2>
-            <p class="firm">Reliable CCTV &amp; Networks<br>WhatsApp +91 70580 47512</p>
-          </div>
-          <p class="ref" id="r-ref"></p>
-          <dl>
-            <div><dt>Customer</dt><dd id="r-name"></dd></div>
-            <div><dt>Phone</dt><dd id="r-phone"></dd></div>
-            <div><dt>Date and time</dt><dd id="r-date"></dd></div>
-            <div id="r-required-row" hidden><dt>Service required</dt><dd id="r-required"></dd></div>
-            <div id="r-service-row" hidden><dt>Service requirement type</dt><dd id="r-service"></dd></div>
-            <div id="r-slot-row" hidden><dt>Date &amp; time slot</dt><dd id="r-slot"></dd></div>
-            <div id="r-location-row" hidden><dt>Address / Map location</dt><dd id="r-location"></dd></div>
-            <div id="r-area-row" hidden><dt>Area service code</dt><dd id="r-area"></dd></div>
-            <div id="r-meta-row" hidden><dt>Booking preferences</dt><dd id="r-meta"></dd></div>
-            <div class="amount" id="r-amount-row"><dt>Amount</dt><dd id="r-amount"></dd></div>
-
-            <div class="wide" id="r-details-row"><dt id="r-details-label"></dt><dd id="r-details"></dd></div>
-          </dl>
-          <div class="sign"><span>Customer signature</span><span>For Reliable CCTV &amp; Networks</span></div>
-        </article>
-        <p class="status" id="status" role="status"></p>
-        <div class="actions">
-          <a class="btn btn-wa" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
-          <button class="btn" type="button" id="print">Print or save PDF</button>
-          <button class="btn" type="button" id="again">New document</button>
+      <!-- Confirmation Card -->
+      <div id="booking-confirm" class="hidden glass-card rounded-2xl p-6 sm:p-8 border border-champagne/60 mt-6 text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-champagne/15 border border-champagne/40 text-[10px] font-mono tracking-widest uppercase text-metallic mb-4">
+          Pending Team Confirmation
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-warmwhite mb-2">Ref: <span id="conf-ref" class="text-champagne"></span></h3>
+        <p class="text-sm text-silver mb-6">Your request has been logged. Tap below to send your enquiry details directly on WhatsApp for fastest response.</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a id="conf-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-lg bg-emeraldHud text-obsidian text-xs font-bold tracking-[0.16em] uppercase">
+            Send Details on WhatsApp
+          </a>
+          <button id="conf-reset-btn" type="button" class="px-7 py-3.5 rounded-lg border border-white/20 text-silver text-xs font-semibold tracking-[0.16em] uppercase hover:text-warmwhite">
+            New Request
+          </button>
         </div>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       9. FOOTER WITH LIVE PUNE ADDRESS, HOURS & DIRECTIONS
+  ============================================================ -->
+  <footer class="border-t border-white/10 bg-obsidian py-12 px-4 sm:px-6 text-xs text-silver">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+      <div>
+        <p class="font-display font-bold text-warmwhite text-sm tracking-wider mb-1">RELIABLE CCTV &amp; NETWORKS</p>
+        <p class="font-mono text-[10px] tracking-[0.2em] text-champagne uppercase mb-3">See More. Secure Better.</p>
+        <p class="leading-relaxed text-silver/90" id="footer-address"></p>
+        <p class="mt-2 font-mono text-[11px] text-emeraldHud" id="footer-hours"></p>
+      </div>
+      <div>
+        <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-champagne mb-3">Direct Contact</p>
+        <p class="mb-2"><a id="footer-phone" href="#" class="hover:text-warmwhite transition-colors"></a></p>
+        <p class="mb-3"><a id="footer-email" href="#" class="hover:text-warmwhite transition-colors"></a></p>
+        <a id="footer-maps" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-cyanHud/40 text-cyanHud hover:bg-cyanHud/10 transition-colors">
+          Open Google Maps Directions &rarr;
+        </a>
+      </div>
+      <div>
+        <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-champagne mb-3">Brands Supported</p>
+        <p class="leading-relaxed text-silver/90" id="footer-brands"></p>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto border-t border-white/10 mt-8 pt-6 text-center text-[11px] text-silver/75">
+      &copy; <span id="year"></span> Reliable CCTV &amp; Networks (RCN). All rights reserved.
+    </div>
+  </footer>
+
+  <!-- 10. FLOATING WHATSAPP FAB (cleanly spaced above mobile bottom bar) -->
+  <a id="floating-wa" href="#" target="_blank" rel="noopener noreferrer" class="w-13 h-13 p-3.5 rounded-full bg-emeraldHud text-obsidian flex items-center justify-center shadow-[0_8px_24px_rgba(0,229,160,0.45)] hover:scale-105 transition-transform" aria-label="Chat on WhatsApp">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+  </a>
+
+  <!-- PERSISTENT MOBILE BOTTOM ACTION BAR -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-obsidian/95 backdrop-blur-md border-t border-white/15 grid grid-cols-3 h-16" aria-label="Quick Mobile Actions">
+    <a id="mob-call-link" href="#" class="flex flex-col items-center justify-center gap-1 text-[10px] font-mono uppercase text-silver hover:text-warmwhite">
+      <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call
+    </a>
+    <a id="mob-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-1 text-[10px] font-mono uppercase text-emeraldHud border-x border-white/10">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp
+    </a>
+    <a href="#booking" class="flex flex-col items-center justify-center gap-1 text-[10px] font-mono uppercase text-obsidian bg-champagne font-bold">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg>
+      Book Visit
+    </a>
+  </nav>
 
   <script type="module">
-    import { DOC_TYPES, buildDocument, formatInr, makeRefId, validateInput } from "./doc-core.js";
-
-    const $ = (id) => document.getElementById(id);
-    const form = $("form");
-    const FIELDS = ["customerName", "customerPhone", "amount", "details"];
-    const DETAILS_LABEL = {
-      TICKET: "Complaint details",
-      PROFORMA: "Items and scope",
-      PO: "Items to order",
-      INVOICE: "Items and services",
-      QUOTATION: "Items and scope",
-      DC: "Items delivered",
+    import { buildDocument, validateInput } from './doc-core.js';
+    window.__RCN_DOC_CORE = { buildDocument, validateInput };
+  </script>
+  <script>
+    // ============================================================
+    // LIVE BUSINESS CONFIGURATION
+    // ============================================================
+    const RCN_CONFIG = {
+      businessName: 'Reliable CCTV & Networks (RCN)',
+      phone: '+91 7058047512',
+      phoneHref: '+917058047512',
+      whatsapp: '917058047512',
+      email: 'reliablecctv123@gmail.com',
+      address: 'Survey No 179, Sudarshan Nagar Near Ajay Medical, Cambridge School Parisar, Pimpri Chinchwad, Pune, Maharashtra',
+      hours: '10:00 AM – 9:00 PM',
+      mapsUrl: 'https://maps.app.goo.gl/Nf5bqbcfEo1WxYYB7',
+      logoPath: '', // Optional: set to "logo.png" if you drop a logo file in the same folder
+      googleFormUrl: '', // Optional: paste your Google Form endpoint URL here
+      brands: [
+        'Hikvision',
+        'CP-Plus',
+        'Prama Hikvision',
+        'Coreprix',
+        'Dahua',
+        'HiFocus',
+        'Fyber',
+        'Seagate SkyHawk',
+        'WD Purple',
+      ],
     };
-    const pageTitle = document.title;
 
-    $("types").innerHTML = Object.entries(DOC_TYPES)
-      .map(([key, t], i) => `<label><input type="radio" name="docType" value="${key}"${i ? "" : " checked"}><span>${t.label}<b>${t.tag}</b></span></label>`)
-      .join("");
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
 
-    const docType = () => form.elements.docType.value;
-    const tick = () => { $("live").textContent = makeRefId(DOC_TYPES[docType()].tag); };
-    const syncType = () => {
-      const isTicket = docType() === "TICKET";
-      $("ticket-fields").hidden = !isTicket;
-      $("details-label").textContent = DETAILS_LABEL[docType()];
-      tick();
-    };
-
-    syncType();
-    setInterval(tick, 1000);
-    $("types").addEventListener("change", syncType);
-
-    function showErrors(errors = {}) {
-      for (const f of FIELDS) {
-        $(`${f}-err`).textContent = errors[f] ?? "";
-        $(f).setAttribute("aria-invalid", String(Boolean(errors[f])));
-      }
-      const first = FIELDS.find((f) => errors[f]);
-      if (first) $(first).focus();
+    function toast(msg) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => {
+        el.classList.add('opacity-0', 'pointer-events-none');
+        el.classList.remove('opacity-100');
+      }, 3000);
     }
-    for (const f of FIELDS) {
-      $(f).addEventListener("input", () => {
-        $(`${f}-err`).textContent = "";
-        $(f).setAttribute("aria-invalid", "false");
+
+    function waUrl(msg) {
+      return `https://wa.me/${RCN_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Populate live config
+      $('#year').textContent = new Date().getFullYear();
+      const defaultWa = waUrl('Hello RCN Pune, I would like to enquire about CCTV installation.');
+      $('#floating-wa').href = defaultWa;
+      $('#mob-wa-link').href = defaultWa;
+      $('#mob-call-link').href = `tel:${RCN_CONFIG.phoneHref}`;
+
+      $('#footer-address').textContent = RCN_CONFIG.address;
+      $('#footer-hours').textContent = `Hours: ${RCN_CONFIG.hours}`;
+      $('#footer-phone').textContent = RCN_CONFIG.phone;
+      $('#footer-phone').href = `tel:${RCN_CONFIG.phoneHref}`;
+      $('#footer-email').textContent = RCN_CONFIG.email;
+      $('#footer-email').href = `mailto:${RCN_CONFIG.email}`;
+      $('#footer-maps').href = RCN_CONFIG.mapsUrl;
+      $('#footer-brands').textContent = RCN_CONFIG.brands.join(' • ');
+
+      // Optional drop-in logoPath support
+      if (RCN_CONFIG.logoPath) {
+        const img = document.createElement('img');
+        img.src = RCN_CONFIG.logoPath;
+        img.alt = RCN_CONFIG.businessName;
+        img.className = 'w-full h-full object-contain';
+        img.onerror = () => img.remove();
+        $('#brand-logo-svg').replaceWith(img);
+      }
+
+      // Build Brand Marquee (duplicated for seamless loop)
+      const colors = ['text-cyanHud', 'text-warmwhite', 'text-champagne', 'text-emeraldHud'];
+      const buildBrandItems = () => RCN_CONFIG.brands.map((b, i) =>
+        `<span class="px-6">// <span class="${colors[i % colors.length]} font-semibold">${b.toUpperCase()}</span></span>`
+      ).join('');
+      $('#brand-marquee-track').innerHTML = buildBrandItems() + buildBrandItems();
+
+      // Mobile Drawer
+      const drawer = $('#mobile-drawer');
+      const openDrawer = () => { drawer.classList.remove('hidden'); $('#menu-btn').setAttribute('aria-expanded', 'true'); };
+      const closeDrawer = () => { drawer.classList.add('hidden'); $('#menu-btn').setAttribute('aria-expanded', 'false'); };
+      $('#menu-btn').addEventListener('click', openDrawer);
+      $('#close-drawer').addEventListener('click', closeDrawer);
+      $('#drawer-backdrop').addEventListener('click', closeDrawer);
+      $$('.drawer-link').forEach(a => a.addEventListener('click', closeDrawer));
+
+      // Animation 1: Hero Lens Gimbal + AZ/EL Telemetry + AI Night Vision Toggle
+      const stage = $('#hero-lens-stage');
+      const gimbal = $('#lens-gimbal');
+      const azEl = $('#az-el-readout');
+      const updateLens = (clientX, clientY) => {
+        const rect = stage.getBoundingClientRect();
+        const nx = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width - 0.5) * 2));
+        const ny = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height - 0.5) * 2));
+        gimbal.style.transform = `translate(${(nx * 10).toFixed(1)}px, ${(ny * 10).toFixed(1)}px)`;
+        azEl.innerHTML = `AZ: ${(nx * 45).toFixed(1)}&deg; | EL: ${(-ny * 35).toFixed(1)}&deg;`;
+      };
+      stage.addEventListener('pointermove', e => updateLens(e.clientX, e.clientY));
+      stage.addEventListener('pointerleave', () => {
+        gimbal.style.transform = 'translate(0px, 0px)';
+        azEl.innerHTML = 'AZ: 0.0&deg; | EL: 0.0&deg;';
       });
-    }
+      $('#ai-night-toggle').addEventListener('click', () => {
+        const active = stage.classList.toggle('night-mode');
+        $('#obj-lock-text').textContent = active ? 'OBJ_LOCK: COLORVU AI' : 'OBJ_LOCK: ACTIVE';
+        toast(active ? 'AI Night Vision simulation ON' : 'Standard Optical mode ON');
+      });
 
-    // Returns the server's JSON, or null when the endpoint is unavailable,
-    // slow, or answers with anything other than our JSON (e.g. an HTML 404).
-    async function callServer(value) {
-      try {
-        const res = await fetch("/.netlify/functions/create-doc", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(value),
-          signal: AbortSignal.timeout?.(8000),
+      // Animation 2: Draggable Standard IR vs. 4K AI ColorVu Slider
+      const compareBox = $('#compare-box');
+      const irLayer = $('#ir-layer');
+      const divider = $('#compare-divider');
+      const handle = $('#compare-handle');
+      let dragging = false;
+
+      const setCompare = (pct) => {
+        const clamped = Math.max(0, Math.min(100, pct));
+        irLayer.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+        divider.style.left = `${clamped}%`;
+        handle.style.left = `${clamped}%`;
+        $$('.compare-btn').forEach(btn => {
+          const isMatch = Number(btn.dataset.comparePos) === Math.round(clamped);
+          btn.classList.toggle('border-cyanHud', isMatch);
+          btn.classList.toggle('bg-cyanHud/15', isMatch);
+          btn.classList.toggle('text-cyanHud', isMatch);
+          btn.classList.toggle('font-semibold', isMatch);
+          btn.classList.toggle('border-white/15', !isMatch);
+          btn.classList.toggle('text-silver', !isMatch);
         });
-        const data = await res.json();
-        if (res.ok && data?.success && data.refId && data.whatsappUrl && data.document) return data;
-        if (res.status === 400 && data?.error) return data;
-      } catch { /* fall through to the on-device ID */ }
-      return null;
-    }
+      };
 
-    function showResult(data, local) {
-      const d = data.document;
-      $("r-type").textContent = d.docTypeLabel;
-      $("r-ref").textContent = data.refId;
-      $("r-name").textContent = d.customerName;
-      $("r-phone").textContent = d.customerPhone;
-         $("r-date").textContent = new Date(d.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "long", timeStyle: "short" });
-      const isTicket = d.docType === "TICKET";
-      $("r-required-row").hidden = !isTicket || !d.serviceRequired;
-      $("r-required").textContent = d.serviceRequired || "";
-      $("r-service-row").hidden = !isTicket || !d.serviceType;
-      $("r-service").textContent = d.serviceType || "";
-      const formattedDate = d.dateSlot && /^\d{4}-\d{2}-\d{2}$/.test(d.dateSlot)
-        ? d.dateSlot.split("-").reverse().join("/")
-        : d.dateSlot;
-      $("r-slot-row").hidden = !isTicket || (!formattedDate && !d.timeSlot);
-      $("r-slot").textContent = [formattedDate, d.timeSlot].filter(Boolean).join(" · ");
-      $("r-location-row").hidden = !isTicket || !d.location;
-      $("r-location").textContent = d.location || "";
-      $("r-area-row").hidden = !isTicket || !d.areaCode;
-      $("r-area").textContent = d.areaCode || "";
-      const meta = [
-        d.paymentMethod ? `Pay: ${d.paymentMethod}` : null,
-        d.visitAck ? `₹413 Ack: ${d.visitAck}` : null,
-        d.existingCustomer ? `Existing: ${d.existingCustomer}` : null,
-        d.sourceChannel ? `Via: ${d.sourceChannel}` : null,
-      ].filter(Boolean).join(" · ");
-      $("r-meta-row").hidden = !isTicket || !meta;
-      $("r-meta").textContent = meta;
-      $("r-amount-row").hidden = !d.amount;
+      const pointerToPct = (clientX) => {
+        const rect = compareBox.getBoundingClientRect();
+        return ((clientX - rect.left) / rect.width) * 100;
+      };
+      compareBox.addEventListener('pointerdown', e => {
+        dragging = true;
+        compareBox.setPointerCapture(e.pointerId);
+        setCompare(pointerToPct(e.clientX));
+      });
+      compareBox.addEventListener('pointermove', e => { if (dragging) setCompare(pointerToPct(e.clientX)); });
+      compareBox.addEventListener('pointerup', () => { dragging = false; });
+      compareBox.addEventListener('pointercancel', () => { dragging = false; });
+      $$('.compare-btn').forEach(btn => btn.addEventListener('click', () => setCompare(Number(btn.dataset.comparePos))));
 
-      $("r-amount").textContent = d.amount ? formatInr(d.amount) : "";
-      $("r-details-row").hidden = !d.details;
-      $("r-details-label").textContent = DETAILS_LABEL[d.docType];
-      $("r-details").textContent = d.details;
-      $("wa").href = data.whatsappUrl;
-      $("status").className = local ? "status local" : "status";
-      $("status").textContent = local
-        ? "The server could not be reached, so this ID was made on your device. It is in the same format and ready to send."
-        : "ID generated. Send it on WhatsApp or print it to keep a copy.";
-      form.hidden = true;
-      $("view").hidden = true;
-      $("result").hidden = false;
-      document.title = data.refId; // becomes the suggested PDF file name
-      $("result").focus({ preventScroll: true });
-      window.scrollTo(0, 0);
-    }
+      // Storage & Camera Estimator + Presets
+      const updateEstimator = () => {
+        const cams = Number($('#est-cams').value);
+        const res = Number($('#est-res').value);
+        const days = Number($('#est-days').value);
+        $('#est-cam-val').textContent = `${cams} Camera${cams > 1 ? 's' : ''}`;
+        const mbps = res === 2 ? 1.2 : (res === 4 ? 2.0 : 4.0);
+        const tb = ((cams * mbps * 86400 * days) / 8 / 1000000).toFixed(1);
+        $('#est-result').textContent = `${tb} TB`;
+        const recDrive = tb <= 1 ? 1 : (tb <= 2 ? 2 : (tb <= 4 ? 4 : (tb <= 6 ? 6 : (tb <= 8 ? 8 : Math.ceil(tb / 4) * 4))));
+        $('#est-rec-drive').textContent = `Recommended: ${recDrive} TB Surveillance HDD`;
+        return { cams, resText: $('#est-res').options[$('#est-res').selectedIndex].text, days, tb, recDrive, prop: $('#est-property').value };
+      };
+      ['#est-cams', '#est-res', '#est-days', '#est-property'].forEach(id => $(id).addEventListener('input', updateEstimator));
+      $$('.est-preset').forEach(btn => btn.addEventListener('click', () => {
+        $('#est-property').value = btn.dataset.prop;
+        $('#est-cams').value = btn.dataset.cams;
+        $('#est-res').value = btn.dataset.res;
+        $('#est-days').value = btn.dataset.days;
+        updateEstimator();
+        toast(`Preset loaded: ${btn.textContent}`);
+      }));
+      updateEstimator();
+      $('#est-wa-btn').addEventListener('click', () => {
+        const e = updateEstimator();
+        window.open(waUrl(`*RCN Storage Estimate*\nProperty: ${e.prop}\nCameras: ${e.cams} x ${e.resText}\nRetention: ${e.days} days\nApprox Storage: ${e.tb} TB (Rec. ${e.recDrive} TB HDD)\nPlease share a site-survey quote.`), '_blank', 'noopener,noreferrer');
+      });
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      $("form-err").textContent = "";
-      const input = Object.fromEntries(new FormData(form));
-      if ($("amount").validity.badInput) input.amount = "invalid";
-      const { errors, value } = validateInput(input);
-      showErrors(errors);
-      if (errors) return;
+      // AMC & Service Health Reminder (localStorage)
+      const renderAmc = (dateStr) => {
+        if (!dateStr) return;
+        const d = new Date(dateStr + 'T00:00:00');
+        d.setMonth(d.getMonth() + 6);
+        $('#amc-next-date').textContent = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        const daysLeft = Math.ceil((d - new Date()) / 86400000);
+        $('#amc-status-note').textContent = daysLeft > 0 ? `Due in ~${daysLeft} days (saved locally).` : 'Service check is due now!';
+        $('#amc-status-note').classList.toggle('text-emeraldHud', daysLeft > 14);
+        $('#amc-status-note').classList.toggle('text-champagne', daysLeft <= 14);
+      };
+      const savedAmc = localStorage.getItem('rcn_install_date');
+      if (savedAmc) { $('#amc-date-input').value = savedAmc; renderAmc(savedAmc); }
+      $('#amc-save-btn').addEventListener('click', () => {
+        const val = $('#amc-date-input').value;
+        if (!val) { toast('Please select your installation date.'); return; }
+        localStorage.setItem('rcn_install_date', val);
+        renderAmc(val);
+        toast('AMC reminder saved locally on your device.');
+      });
+      $('#amc-wa-btn').addEventListener('click', () => {
+        const saved = localStorage.getItem('rcn_install_date') || 'Not specified';
+        window.open(waUrl(`Hello RCN, I would like to book a CCTV maintenance/AMC check. Last installation date: ${saved}.`), '_blank', 'noopener,noreferrer');
+      });
 
-      const button = $("submit");
-      const label = button.textContent;
-      button.disabled = true;
-      button.textContent = "Generating…";
-      try {
-        const data = await callServer(value);
-        if (data && !data.success) {
-          showErrors(data.fields);
-          $("form-err").textContent = data.error;
-        } else {
-          showResult(data ?? buildDocument(value), !data);
+      // Troubleshooting Accordion
+      $$('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', () => btn.closest('.faq-item').classList.toggle('open'));
+      });
+
+      // Booking Form (Netlify Forms + Optional Google Form Hook + WhatsApp)
+      $('#booking-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = $('#bf-error');
+        err.classList.add('hidden');
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData.entries());
+
+        if (!data.name.trim() || !/^[6-9]\d{9}$/.test(data.mobile) || !data.property || !data.service || !data.address.trim()) {
+          err.textContent = 'Please complete all required fields (*) with a valid 10-digit Indian mobile number.';
+          err.classList.remove('hidden');
+          return;
         }
-      } finally {
-        button.disabled = false;
-        button.textContent = label;
-      }
-    });
 
-    $("print").addEventListener("click", () => window.print());
-    $("again").addEventListener("click", () => {
-      form.reset();
-      showErrors();
-      syncType();
-      document.title = pageTitle;
-      $("result").hidden = true;
-      form.hidden = false;
-      $("view").hidden = false;
-      window.scrollTo(0, 0);
-      $("customerName").focus({ preventScroll: true });
+        const payload = {
+          docType: 'TICKET',
+          customerName: data.name,
+          customerPhone: data.mobile,
+          serviceRequired: data.serviceRequired,
+          serviceType: data.serviceType,
+          dateSlot: data.dateSlot,
+          timeSlot: data.timeSlot,
+          location: data.location,
+          areaCode: data.areaCode,
+          visitAck: data.visitAck,
+          paymentMethod: data.paymentMethod,
+          existingCustomer: data.sourceChannel === 'Existing Customer' ? 'Yes' : 'No',
+          sourceChannel: data.sourceChannel,
+          details: data.notes || '',
+        };
+
+        let docResult = null;
+        try {
+          const res = await fetch('/.netlify/functions/create-doc', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: AbortSignal.timeout?.(8000),
+          });
+          const json = await res.json();
+          if (res.ok && json?.success && json.refId && json.whatsappUrl) docResult = json;
+        } catch (_) { /* Fallback to shared doc-core */ }
+
+        if (!docResult && window.__RCN_DOC_CORE) {
+          const { value } = window.__RCN_DOC_CORE.validateInput(payload);
+          if (value) docResult = window.__RCN_DOC_CORE.buildDocument(value);
+        }
+
+        const ref = docResult?.refId || `RC-TKT-${Date.now()}`;
+        $('#bf-ref-hidden').value = ref;
+        formData.set('reference_id', ref);
+
+        // Background submit to Netlify Forms (when hosted on Netlify)
+        try {
+          await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(formData).toString(),
+          });
+        } catch (_) { /* Graceful offline/local fallback */ }
+
+        // Optional Google Form endpoint hook
+        if (RCN_CONFIG.googleFormUrl) {
+          try {
+            await fetch(RCN_CONFIG.googleFormUrl, { method: 'POST', mode: 'no-cors', body: formData });
+          } catch (_) { /* Ignore CORS opaque response errors */ }
+        }
+
+        $('#conf-ref').textContent = ref;
+        $('#conf-wa-link').href = docResult?.whatsappUrl || waUrl(`Booking ID: ${ref}`);
+        $('#booking-form').classList.add('hidden');
+        $('#booking-confirm').classList.remove('hidden');
+        toast(`Reference ${ref} generated.`);
+      });
+
+      $('#conf-reset-btn').addEventListener('click', () => {
+        $('#booking-form').reset();
+        $('#booking-confirm').classList.add('hidden');
+        $('#booking-form').classList.remove('hidden');
+      });
     });
   </script>
 </body>
