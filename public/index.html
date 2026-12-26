@@ -156,11 +156,30 @@
           <input id="customerName" name="customerName" autocomplete="off" autocapitalize="words" maxlength="120" aria-describedby="customerName-err" required>
           <p class="err" id="customerName-err"></p>
         </div>
-        <div class="field">
+                <div class="field">
           <label for="customerPhone">Phone number</label>
           <input id="customerPhone" name="customerPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="18" placeholder="10 digits" aria-describedby="customerPhone-err" required>
           <p class="err" id="customerPhone-err"></p>
         </div>
+        <div id="ticket-fields" hidden>
+          <div class="field" style="margin-bottom:1.1rem">
+            <label for="serviceType">Service type</label>
+            <input id="serviceType" name="serviceType" value="Slot Booking And Site Survey" maxlength="100">
+          </div>
+          <div class="field" style="margin-bottom:1.1rem">
+            <label for="dateSlot">Date slot</label>
+            <input id="dateSlot" name="dateSlot" type="date">
+          </div>
+          <div class="field" style="margin-bottom:1.1rem">
+            <label for="timeSlot">Time slot</label>
+            <input id="timeSlot" name="timeSlot" placeholder="e.g. 2:00 PM - 3:00 PM" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="location">Service location</label>
+            <input id="location" name="location" placeholder="e.g. Akurdi" maxlength="120">
+          </div>
+        </div>
+
         <div class="field">
           <label for="amount">Amount in ₹ <span class="opt">(optional)</span></label>
           <input id="amount" name="amount" type="number" inputmode="decimal" min="0" step="0.01" aria-describedby="amount-err">
@@ -188,7 +207,11 @@
             <div><dt>Customer</dt><dd id="r-name"></dd></div>
             <div><dt>Phone</dt><dd id="r-phone"></dd></div>
             <div><dt>Date and time</dt><dd id="r-date"></dd></div>
+            <div id="r-service-row" hidden><dt>Service type</dt><dd id="r-service"></dd></div>
+            <div id="r-slot-row" hidden><dt>Date &amp; time slot</dt><dd id="r-slot"></dd></div>
+            <div id="r-location-row" hidden><dt>Service location</dt><dd id="r-location"></dd></div>
             <div class="amount" id="r-amount-row"><dt>Amount</dt><dd id="r-amount"></dd></div>
+
             <div class="wide" id="r-details-row"><dt id="r-details-label"></dt><dd id="r-details"></dd></div>
           </dl>
           <div class="sign"><span>Customer signature</span><span>For Reliable CCTV &amp; Networks</span></div>
@@ -225,7 +248,13 @@
 
     const docType = () => form.elements.docType.value;
     const tick = () => { $("live").textContent = makeRefId(DOC_TYPES[docType()].tag); };
-    const syncType = () => { $("details-label").textContent = DETAILS_LABEL[docType()]; tick(); };
+    const syncType = () => {
+      const isTicket = docType() === "TICKET";
+      $("ticket-fields").hidden = !isTicket;
+      $("details-label").textContent = DETAILS_LABEL[docType()];
+      tick();
+    };
+
     syncType();
     setInterval(tick, 1000);
     $("types").addEventListener("change", syncType);
@@ -268,8 +297,16 @@
       $("r-ref").textContent = data.refId;
       $("r-name").textContent = d.customerName;
       $("r-phone").textContent = d.customerPhone;
-      $("r-date").textContent = new Date(d.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "long", timeStyle: "short" });
+         $("r-date").textContent = new Date(d.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "long", timeStyle: "short" });
+      const isTicket = d.docType === "TICKET";
+      $("r-service-row").hidden = !isTicket || !d.serviceType;
+      $("r-service").textContent = d.serviceType || "";
+      $("r-slot-row").hidden = !isTicket || (!d.dateSlot && !d.timeSlot);
+      $("r-slot").textContent = [d.dateSlot, d.timeSlot].filter(Boolean).join(" · ");
+      $("r-location-row").hidden = !isTicket || !d.location;
+      $("r-location").textContent = d.location || "";
       $("r-amount-row").hidden = !d.amount;
+
       $("r-amount").textContent = d.amount ? formatInr(d.amount) : "";
       $("r-details-row").hidden = !d.details;
       $("r-details-label").textContent = DETAILS_LABEL[d.docType];
