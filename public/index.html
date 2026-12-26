@@ -848,6 +848,47 @@
           <textarea id="bf-address" name="location" rows="2" required class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none" placeholder="Locality, Landmark, Building, Pimpri Chinchwad / Pune"></textarea>
         </div>
 
+        <!-- Dynamic Payment Method Details -->
+        <div id="pay-panel" class="rounded-xl bg-obsidian/90 border border-cyanHud/35 p-4 sm:p-5 space-y-3">
+          <div id="pay-razorpay" class="space-y-2.5">
+            <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-cyanHud">Razorpay Link / UPI &bull; &#8377;413 Booking</p>
+            <p class="text-xs text-silver">Pay the &#8377;413 technician visit &amp; slot booking fee online to confirm scheduling.</p>
+            <a href="https://pages.razorpay.com/stores/st_Omnw8hoiFFL7T7/product/li_THxRLuxFw0j9o1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-cyanHud text-obsidian text-xs font-bold tracking-wider uppercase hover:opacity-90 transition-opacity">
+              Open &#8377;413 Razorpay Link &rarr;
+            </a>
+          </div>
+
+          <div id="pay-qr" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-emeraldHud">UPI QR &bull; Google Pay / BHIM UPI</p>
+              <button type="button" id="copy-upi-btn" class="px-3 py-1 rounded border border-emeraldHud/50 text-[10px] font-mono text-emeraldHud hover:bg-emeraldHud/10">Copy UPI ID</button>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <img src="data:image/jpeg;base64,PASTE_BASE64_OR_USE_QR_JPG" alt="Reliable CCTV & Networks UPI QR Code" class="w-40 h-auto rounded-lg bg-white p-1.5 border border-white/20 shrink-0" onerror="this.src='IMG_20261226_180353.jpg';" />
+              <div class="text-xs text-silver space-y-1">
+                <p class="text-warmwhite font-semibold">RELIABLE CCTV &amp; NETWORKS</p>
+                <p class="font-mono text-cyanHud">UPI ID: 7058047512-1@okbizaxis</p>
+                <p>Phone: +91 70580 47512</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="pay-bank" class="hidden space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-champagne">Bank Transfer / NEFT / RTGS</p>
+              <button type="button" id="copy-bank-btn" class="px-3 py-1 rounded border border-champagne/50 text-[10px] font-mono text-champagne hover:bg-champagne/10">Copy Bank Details</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-mono text-silver">
+              <div>Account Name: <span class="text-warmwhite">RELIABLE CCTV &amp; NETWORKS</span></div>
+              <div>Bank: <span class="text-warmwhite">AU Small Finance Bank</span></div>
+              <div>Account: <span class="text-warmwhite">2302245952463561</span></div>
+              <div>IFSC Code: <span class="text-warmwhite">AUBL0002459</span></div>
+              <div>Branch: <span class="text-warmwhite">Pimpri</span></div>
+              <div>Type: <span class="text-warmwhite">Current</span></div>
+            </div>
+          </div>
+        </div>
+
         <div>
           <label for="bf-notes" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Notes (Optional)</label>
           <input id="bf-notes" name="notes" type="text" class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none" placeholder="e.g. 4 ColorVu cameras, wiring check needed" />
@@ -867,9 +908,12 @@
         </span>
         <h3 class="text-2xl sm:text-3xl font-extrabold text-warmwhite mb-2">Ref: <span id="conf-ref" class="text-champagne"></span></h3>
         <p class="text-sm text-silver mb-6">Your request has been logged. Tap below to send your enquiry details directly on WhatsApp for fastest response.</p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
           <a id="conf-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-lg bg-emeraldHud text-obsidian text-xs font-bold tracking-[0.16em] uppercase">
             Send Details on WhatsApp
+          </a>
+          <a id="conf-gforms-link" href="https://forms.gle/dDWd2L5VWChpGj3t5" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-lg border border-cyanHud/60 text-cyanHud text-xs font-semibold tracking-[0.16em] uppercase hover:bg-cyanHud/10">
+            Submit Google Form
           </a>
           <button id="conf-reset-btn" type="button" class="px-7 py-3.5 rounded-lg border border-white/20 text-silver text-xs font-semibold tracking-[0.16em] uppercase hover:text-warmwhite">
             New Request
@@ -950,7 +994,7 @@
       hours: '10:00 AM – 9:00 PM',
       mapsUrl: 'https://maps.app.goo.gl/Nf5bqbcfEo1WxYYB7',
       logoPath: '', // Optional: set to "logo.png" if you drop a logo file in the same folder
-      googleFormUrl: '', // Optional: paste your Google Form endpoint URL here
+      googleFormUrl: 'https://forms.gle/dDWd2L5VWChpGj3t5',
       brands: [
         'Hikvision',
         'CP-Plus',
@@ -1143,6 +1187,27 @@
         btn.addEventListener('click', () => btn.closest('.faq-item').classList.toggle('open'));
       });
 
+      // Dynamic Payment Method Panel
+      const syncPaymentPanel = () => {
+        const method = $('#bf-pay').value;
+        $('#pay-razorpay').classList.toggle('hidden', method !== 'Razorpay Link / UPI');
+        $('#pay-qr').classList.toggle('hidden', method !== 'UPI QR');
+        $('#pay-bank').classList.toggle('hidden', method !== 'Bank Transfer / NEFT');
+      };
+      $('#bf-pay').addEventListener('change', syncPaymentPanel);
+      syncPaymentPanel();
+
+      $('#copy-upi-btn').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText('7058047512-1@okbizaxis'); toast('UPI ID copied.'); }
+        catch (_) { toast('UPI ID: 7058047512-1@okbizaxis'); }
+      });
+
+      $('#copy-bank-btn').addEventListener('click', async () => {
+        const txt = 'RELIABLE CCTV & NETWORKS | AU Small Finance Bank | A/C: 2302245952463561 | IFSC: AUBL0002459 | Branch: Pimpri | Current';
+        try { await navigator.clipboard.writeText(txt); toast('Bank details copied.'); }
+        catch (_) { toast('Copy failed — select bank details manually.'); }
+      });
+
       // Booking Form (Netlify Forms + Optional Google Form Hook + WhatsApp)
       $('#booking-form').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -1211,8 +1276,9 @@
           } catch (_) { /* Ignore CORS opaque response errors */ }
         }
 
-        $('#conf-ref').textContent = ref;
+       $('#conf-ref').textContent = ref;
         $('#conf-wa-link').href = docResult?.whatsappUrl || waUrl(`Booking ID: ${ref}`);
+        if (RCN_CONFIG.googleFormUrl) $('#conf-gforms-link').href = RCN_CONFIG.googleFormUrl;
         $('#booking-form').classList.add('hidden');
         $('#booking-confirm').classList.remove('hidden');
         toast(`Reference ${ref} generated.`);
