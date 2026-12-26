@@ -864,7 +864,7 @@
               <button type="button" id="copy-upi-btn" class="px-3 py-1 rounded border border-emeraldHud/50 text-[10px] font-mono text-emeraldHud hover:bg-emeraldHud/10">Copy UPI ID</button>
             </div>
             <div class="flex flex-col sm:flex-row items-center gap-4">
-              <img src="data:image/jpeg;base64,PASTE_BASE64_OR_USE_QR_JPG" alt="Reliable CCTV & Networks UPI QR Code" class="w-40 h-auto rounded-lg bg-white p-1.5 border border-white/20 shrink-0" onerror="this.src='IMG_20261226_180353.jpg';" />
+              <img src="IMG_20261226_180353.jpg" alt="Reliable CCTV & Networks UPI QR Code" class="w-40 h-auto rounded-lg bg-white p-1.5 border border-white/20 shrink-0" />
               <div class="text-xs text-silver space-y-1">
                 <p class="text-warmwhite font-semibold">RELIABLE CCTV &amp; NETWORKS</p>
                 <p class="font-mono text-cyanHud">UPI ID: 7058047512-1@okbizaxis</p>
@@ -1216,10 +1216,16 @@
         const formData = new FormData(e.target);
         const data = Object.fromEntries(formData.entries());
 
-        if (!data.name.trim() || !/^[6-9]\d{9}$/.test(data.mobile) || !data.serviceRequired || !data.serviceType || !data.location.trim()) {
+        const cleanPhone = String(data.mobile || '')
+          .replace(/[\s().-]/g, '')
+          .replace(/^(?:\+91|91(?=\d{10}$)|0(?=\d{10}$))/, '');
+
+        if (!data.name.trim() || !/^[1-9]\d{9}$/.test(cleanPhone) || !data.serviceRequired || !data.serviceType || !data.location.trim()) {
           err.textContent = 'Please complete all required fields (*) with a valid 10-digit Indian mobile number.';
           err.classList.remove('hidden');
           return;
+        }
+        data.mobile = cleanPhone;
         }
 
         const payload = {
