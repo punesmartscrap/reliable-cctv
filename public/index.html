@@ -1224,9 +1224,8 @@
           err.textContent = 'Please complete all required fields (*) with a valid 10-digit Indian mobile number.';
           err.classList.remove('hidden');
           return;
-        }
         data.mobile = cleanPhone;
-
+        }
         const payload = {
           docType: 'TICKET',
           customerName: data.name,
