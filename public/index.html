@@ -849,11 +849,6 @@
         </div>
 
         <div>
-          <label for="bf-address" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Area / Address in Pune *</label>
-          <textarea id="bf-address" name="address" rows="2" required class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none" placeholder="Locality, Landmark, Building, Pimpri Chinchwad / Pune"></textarea>
-        </div>
-
-        <div>
           <label for="bf-notes" class="block text-xs font-mono uppercase tracking-wider text-silver mb-2">Notes (Optional)</label>
           <input id="bf-notes" name="notes" type="text" class="w-full rounded-lg bg-obsidian border border-white/15 px-4 py-3 text-sm text-warmwhite focus:border-champagne outline-none" placeholder="e.g. 4 ColorVu cameras, wiring check needed" />
         </div>
@@ -1156,7 +1151,7 @@
         const formData = new FormData(e.target);
         const data = Object.fromEntries(formData.entries());
 
-        if (!data.name.trim() || !/^[6-9]\d{9}$/.test(data.mobile) || !data.property || !data.service || !data.address.trim()) {
+        if (!data.name.trim() || !/^[6-9]\d{9}$/.test(data.mobile) || !data.serviceRequired || !data.serviceType || !data.location.trim()) {
           err.textContent = 'Please complete all required fields (*) with a valid 10-digit Indian mobile number.';
           err.classList.remove('hidden');
           return;
