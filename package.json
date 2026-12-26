@@ -1,0 +1,8 @@
+{
+  "name": "reliable-cctv-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
