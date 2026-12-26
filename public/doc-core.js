@@ -16,9 +16,11 @@ export const DOC_TYPES = {
 
 const LIMITS = {
   customerName: 120,
+  serviceRequired: 120,
   serviceType: 100,
   timeSlot: 40,
-  location: 120,
+  location: 250,
+  areaCode: 30,
   details: 1500,
 };
 
@@ -84,12 +86,20 @@ export function validateInput(input) {
   if (amount !== null && (!Number.isFinite(amount) || amount < 0 || amount > 1e10))
     errors.amount = "Enter a valid amount in rupees, or leave it blank.";
 
+ const serviceRequired =
+    String(body.serviceRequired ?? "").trim().slice(0, LIMITS.serviceRequired) ||
+    "Inspection & Slot Confirmation";
   const serviceType =
     String(body.serviceType ?? "").trim().slice(0, LIMITS.serviceType) ||
     "Slot Booking And Site Survey";
   const dateSlot = String(body.dateSlot ?? "").trim();
   const timeSlot = String(body.timeSlot ?? "").trim().slice(0, LIMITS.timeSlot);
   const location = String(body.location ?? "").trim().slice(0, LIMITS.location);
+  const areaCode = String(body.areaCode ?? "").trim().slice(0, LIMITS.areaCode);
+  const visitAck = body.visitAck === "No" ? "No" : "Yes";
+  const paymentMethod = String(body.paymentMethod ?? "Razorpay Link / UPI").trim().slice(0, 60);
+  const existingCustomer = body.existingCustomer === "Yes" ? "Yes" : "No";
+  const sourceChannel = String(body.sourceChannel ?? "WhatsApp").trim().slice(0, 40);
 
   const details = String(body.details ?? "").trim();
   if (details.length > LIMITS.details)
@@ -102,10 +112,16 @@ export function validateInput(input) {
       customerName,
       customerPhone,
       amount,
+      serviceRequired,
       serviceType,
       dateSlot,
       timeSlot,
       location,
+      areaCode,
+      visitAck,
+      paymentMethod,
+      existingCustomer,
+      sourceChannel,
       details,
     },
   };
@@ -122,19 +138,25 @@ export function buildWhatsAppMessage(doc, refId) {
       `📋 BOOKING INFORMATION`,
       `━━━━━━━━━━━━━━━━━━`,
       `🎫 Booking ID : ${refId}`,
+      `🔧 Service : ${doc.serviceRequired || "Inspection & Slot Confirmation"}`,
       `🛠️ Service Type : 🗓️ ${doc.serviceType || "Slot Booking And Site Survey"}`,
       `📅 Date Slot : ${formatDateSlot(doc.dateSlot) || "TBD"}`,
       `⏰ Time Slot : ${doc.timeSlot || "TBD"}`,
       `📍 Service Location : ${doc.location || "TBD"}`,
+      doc.areaCode ? `🏷️ Area Code : ${doc.areaCode}` : null,
+      `💳 Payment Pref : ${doc.paymentMethod || "Razorpay Link / UPI"} (₹413 Ack: ${doc.visitAck || "Yes"})`,
+      `🔁 Existing Customer : ${doc.existingCustomer || "No"} · Via: ${doc.sourceChannel || "WhatsApp"}`,
+      doc.details ? `📝 Problem : ${doc.details}` : null,
       `💳 Book Service :${BOOKING_PAY_URL}`,
-      `(If Paid Ignore)`,
       `━━━━━━━━━━━━━━━━━━`,
       `📌 CURRENT STATUS: PENDING`,
       `━━━━━━━━━━━━━━━━━━`,
       `📞 Our team will contact you shortly after Payment confirmation.`,
       `— 🛡️ Reliable CCTV & Networks 🛜`,
       `🔐Your Security, Our Responsibility.`,
-    ].join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
   }
 
   return [
