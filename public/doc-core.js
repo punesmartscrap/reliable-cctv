@@ -1,7 +1,11 @@
-// Shared by the browser (offline fallback) and the Netlify Functions, so IDs,
-// validation and WhatsApp text are identical wherever they are produced.
+// ============================================================
+// RELIABLE CCTV & NETWORKS
+// Updated Shared Document Core
+// Compatible with updated website + Netlify Functions
+// ============================================================
 
 export const BUSINESS_WHATSAPP = "917058047512";
+
 export const BOOKING_PAY_URL =
   "https://pages.razorpay.com/stores/st_Omnw8hoiFFL7T7/product/li_THxRLuxFw0j9o1";
 
@@ -24,14 +28,11 @@ const LIMITS = {
   details: 1500,
 };
 
-function formatDateSlot(isoDate) {
-  if (!isoDate) return "";
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate).trim());
-  return match ? `${match[3]}/${match[2]}/${match[1]}` : String(isoDate).trim();
+function pad(value) {
+  return String(value).padStart(2, "0");
 }
 
-/** RC-TKT-DDMMYYYY-HHMMSS for tickets; RC-<TAG>-DDMMYY-HHMMSS for others in Asia/Kolkata. */
-export function makeRefId(tag, date = new Date()) {
+function getIndiaDateParts(date = new Date()) {
   const parts = Object.fromEntries(
     new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Kolkata",
@@ -41,119 +42,262 @@ export function makeRefId(tag, date = new Date()) {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
-      hourCycle: "h23", // keeps midnight as 00, never 24
+      hourCycle: "h23",
     })
       .formatToParts(date)
-      .map((p) => [p.type, p.value]),
+      .map((part) => [part.type, part.value])
   );
-  const datePart =
-    tag === "TKT"
-      ? `${parts.day}${parts.month}${parts.year}`
-      : `${parts.day}${parts.month}${parts.year.slice(-2)}`;
-  return `RC-${tag}-${datePart}-${parts.hour}${parts.minute}${parts.second}`;
+
+  return parts;
 }
 
-/** Returns 10 digits, dropping spaces, dashes and a +91 / 0 prefix; null if invalid. */
+/**
+ * Ticket ID matches the updated website:
+ * RC-DDMMYYYY-HHMMSS
+ *
+ * Other document IDs:
+ * RC-TAG-DDMMYY-HHMMSS
+ */
+export function makeRefId(tag = "TKT", date = new Date()) {
+  const p = getIndiaDateParts(date);
+
+  const datePart =
+    tag === "TKT"
+      ? `${p.day}${p.month}${p.year}`
+      : `${p.day}${p.month}${p.year.slice(-2)}`;
+
+  const timePart = `${p.hour}${p.minute}${p.second}`;
+
+  return tag === "TKT"
+    ? `RC-${datePart}-${timePart}`
+    : `RC-${tag}-${datePart}-${timePart}`;
+}
+
+/**
+ * Normalize Indian mobile numbers.
+ * Supports:
+ * 9876543210
+ * +91 9876543210
+ * 919876543210
+ * 09876543210
+ */
 export function normalizePhone(value) {
-  const digits = String(value ?? "")
-    .replace(/[\s().-]/g, "")
-    .replace(/^(?:\+91|91(?=\d{10}$)|0(?=\d{10}$))/, "");
-  return /^[1-9]\d{9}$/.test(digits) ? digits : null;
+  let digits = String(value ?? "").replace(/\D/g, "");
+
+  if (digits.length === 14 && digits.startsWith("0091")) {
+    digits = digits.slice(4);
+  } else if (digits.length === 12 && digits.startsWith("91")) {
+    digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith("0")) {
+    digits = digits.slice(1);
+  }
+
+  return /^[6-9]\d{9}$/.test(digits) ? digits : null;
 }
 
 export function formatInr(amount) {
-  return `₹${amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const value = Number(amount);
+
+  if (!Number.isFinite(value)) return "₹0.00";
+
+  return `₹${value.toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 }
 
-/** Returns { errors } keyed by field name, or { value } with cleaned input. */
+function formatDateSlot(value) {
+  if (!value) return "";
+
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(
+    String(value).trim()
+  );
+
+  return match
+    ? `${match[3]}/${match[2]}/${match[1]}`
+    : String(value).trim();
+}
+
+/**
+ * Supports both:
+ * 1. Updated website booking field names.
+ * 2. Older document-core field names.
+ */
 export function validateInput(input) {
-  const body = input && typeof input === "object" ? input : {};
+  const body =
+    input && typeof input === "object" ? input : {};
+
   const errors = {};
 
-  const docType = String(body.docType || "TICKET").toUpperCase();
-  if (!Object.hasOwn(DOC_TYPES, docType)) errors.docType = "Choose a valid document type.";
+  const docType = String(
+    body.docType || "TICKET"
+  ).toUpperCase();
 
-  const customerName = String(body.customerName ?? "").trim();
-  if (!customerName) errors.customerName = "Enter the customer or party name.";
-  else if (customerName.length > LIMITS.customerName)
-    errors.customerName = `Keep the name under ${LIMITS.customerName} characters.`;
+  if (!Object.hasOwn(DOC_TYPES, docType)) {
+    errors.docType = "Choose a valid document type.";
+  }
 
-  const customerPhone = normalizePhone(body.customerPhone);
-  if (!customerPhone) errors.customerPhone = "Enter a 10-digit phone number.";
+  const customerName = String(
+    body.customerName ?? body.name ?? ""
+  ).trim();
 
-  const rawAmount = String(body.amount ?? "").trim();
-  const amount = rawAmount === "" ? null : Math.round(Number(rawAmount) * 100) / 100;
-  if (amount !== null && (!Number.isFinite(amount) || amount < 0 || amount > 1e10))
-    errors.amount = "Enter a valid amount in rupees, or leave it blank.";
+  if (!customerName) {
+    errors.customerName = "Enter the customer name.";
+  } else if (customerName.length > LIMITS.customerName) {
+    errors.customerName =
+      `Keep the name under ${LIMITS.customerName} characters.`;
+  }
 
- const serviceRequired =
-    String(body.serviceRequired ?? "").trim().slice(0, LIMITS.serviceRequired) ||
-    "Inspection & Slot Confirmation";
-  const serviceType =
-    String(body.serviceType ?? "").trim().slice(0, LIMITS.serviceType) ||
-    "Slot Booking And Site Survey";
-  const dateSlot = String(body.dateSlot ?? "").trim();
-  const timeSlot = String(body.timeSlot ?? "").trim().slice(0, LIMITS.timeSlot);
-  const location = String(body.location ?? "").trim().slice(0, LIMITS.location);
-  const areaCode = String(body.areaCode ?? "").trim().slice(0, LIMITS.areaCode);
-  const visitAck = body.visitAck === "No" ? "No" : "Yes";
-  const paymentMethod = String(body.paymentMethod ?? "Razorpay Link / UPI").trim().slice(0, 60);
-  const existingCustomer = body.existingCustomer === "Yes" ? "Yes" : "No";
-  const sourceChannel = String(body.sourceChannel ?? "WhatsApp").trim().slice(0, 40);
+  const customerPhone = normalizePhone(
+    body.customerPhone ?? body.mobile ?? body.phone
+  );
 
-  const details = String(body.details ?? "").trim();
-  if (details.length > LIMITS.details)
-    errors.details = `Keep the details under ${LIMITS.details} characters.`;
+  if (!customerPhone) {
+    errors.customerPhone =
+      "Enter a valid 10-digit Indian mobile number starting with 6–9.";
+  }
 
-  if (Object.keys(errors).length) return { errors };
+  const property = String(
+    body.property ?? body.propertyType ?? ""
+  ).trim();
+
+  const serviceRequired = String(
+    body.serviceRequired ?? body.service ?? ""
+  )
+    .trim()
+    .slice(0, LIMITS.serviceRequired);
+
+  const serviceType = String(
+    body.serviceType ?? ""
+  )
+    .trim()
+    .slice(0, LIMITS.serviceType);
+
+  const dateSlot = String(
+    body.dateSlot ?? body.preferred_date ?? ""
+  ).trim();
+
+  const timeSlot = String(
+    body.timeSlot ?? body.preferred_time ?? ""
+  )
+    .trim()
+    .slice(0, LIMITS.timeSlot);
+
+  const location = String(
+    body.location ?? body.address ?? ""
+  )
+    .trim()
+    .slice(0, LIMITS.location);
+
+  const areaCode = String(
+    body.areaCode ?? ""
+  )
+    .trim()
+    .slice(0, LIMITS.areaCode);
+
+  const details = String(
+    body.details ?? body.notes ?? ""
+  ).trim();
+
+  if (details.length > LIMITS.details) {
+    errors.details =
+      `Keep the details under ${LIMITS.details} characters.`;
+  }
+
+  const rawAmount = String(
+    body.amount ?? ""
+  ).trim();
+
+  const amount =
+    rawAmount === ""
+      ? null
+      : Math.round(Number(rawAmount) * 100) / 100;
+
+  if (
+    amount !== null &&
+    (!Number.isFinite(amount) ||
+      amount < 0 ||
+      amount > 1e10)
+  ) {
+    errors.amount =
+      "Enter a valid amount in rupees, or leave it blank.";
+  }
+
+  if (Object.keys(errors).length) {
+    return { errors };
+  }
+
   return {
     value: {
       docType,
       customerName,
       customerPhone,
+
+      // Updated website fields
+      name: customerName,
+      mobile: customerPhone,
+      property,
+      service: serviceRequired,
+      preferred_date: dateSlot,
+      preferred_time: timeSlot,
+      address: location,
+      notes: details,
+
+      // Legacy document fields
       amount,
-      serviceRequired,
-      serviceType,
+      serviceRequired:
+        serviceRequired || "Inspection & Slot Confirmation",
+      serviceType:
+        serviceType || "Slot Booking And Site Survey",
       dateSlot,
       timeSlot,
       location,
       areaCode,
-      visitAck,
-      paymentMethod,
-      existingCustomer,
-      sourceChannel,
+
+      visitAck:
+        body.visitAck === "No" ? "No" : "Yes",
+
+      paymentMethod: String(
+        body.paymentMethod || "Razorpay Link / UPI"
+      ).trim().slice(0, 60),
+
+      existingCustomer:
+        body.existingCustomer === "Yes" ? "Yes" : "No",
+
+      sourceChannel: String(
+        body.sourceChannel || "WhatsApp"
+      ).trim().slice(0, 40),
+
       details,
     },
   };
 }
 
+/**
+ * Build WhatsApp message.
+ */
 export function buildWhatsAppMessage(doc, refId) {
   if (doc.docType === "TICKET") {
     return [
-      `👋 Hello, ${doc.customerName}`,
-      `📢 SERVICE BOOKING RECEIVED`,
-      `Thank you for choosing RELIABLE CCTV & NETWORKS.`,
-      `✅ Your service booking request has been received successfully.`,
+      `*RC Site-Visit Request*`,
       `━━━━━━━━━━━━━━━━━━`,
-      `📋 BOOKING INFORMATION`,
+      `🎫 TKT ID : ${refId}`,
+      `📌 Status : Pending Team Confirmation`,
       `━━━━━━━━━━━━━━━━━━`,
-      `🎫 Booking ID : ${refId}`,
-      `🔧 Service : ${doc.serviceRequired || "Inspection & Slot Confirmation"}`,
-      `🛠️ Service Type : 🗓️ ${doc.serviceType || "Slot Booking And Site Survey"}`,
-      `📅 Date Slot : ${formatDateSlot(doc.dateSlot) || "TBD"}`,
-      `⏰ Time Slot : ${doc.timeSlot || "TBD"}`,
-      `📍 Service Location : ${doc.location || "TBD"}`,
-      doc.areaCode ? `🏷️ Area Code : ${doc.areaCode}` : null,
-      `💳 Payment Pref : ${doc.paymentMethod || "Razorpay Link / UPI"} (₹413 Ack: ${doc.visitAck || "Yes"})`,
-      `🔁 Existing Customer : ${doc.existingCustomer || "No"} · Via: ${doc.sourceChannel || "WhatsApp"}`,
-      doc.details ? `📝 Problem : ${doc.details}` : null,
-      `💳 Book Service :${BOOKING_PAY_URL}`,
+      `👤 Name : ${doc.customerName || doc.name || ""}`,
+      `📱 Mobile : ${doc.customerPhone || doc.mobile || ""}`,
+      `🏠 Property : ${doc.property || "Not specified"}`,
+      `🔧 Service : ${doc.service || doc.serviceRequired || "Inspection & Slot Confirmation"}`,
+      `📅 Preferred Date : ${formatDateSlot(doc.preferred_date || doc.dateSlot) || "Flexible"}`,
+      `⏰ Preferred Time : ${doc.preferred_time || doc.timeSlot || "Flexible"}`,
+      `📍 Address : ${doc.address || doc.location || ""}`,
+      doc.notes || doc.details
+        ? `📝 Notes : ${doc.notes || doc.details}`
+        : null,
       `━━━━━━━━━━━━━━━━━━`,
-      `📌 CURRENT STATUS: PENDING`,
-      `━━━━━━━━━━━━━━━━━━`,
-      `📞 Our team will contact you shortly after Payment confirmation.`,
-      `— 🛡️ Reliable CCTV & Networks 🛜`,
-      `🔐Your Security, Our Responsibility.`,
+      `Thank you for choosing Reliable CCTV & Networks.`,
+      `Our team will contact you for confirmation.`,
+      `🛡️ YOUR TRUST. OUR PRIDE. YOUR SECURITY.`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -162,10 +306,12 @@ export function buildWhatsAppMessage(doc, refId) {
   return [
     `*Reliable CCTV & Networks*`,
     `Ref ID: ${refId}`,
-    `Type: ${doc.docTypeLabel}`,
-    `Customer: ${doc.customerName}`,
-    `Phone: ${doc.customerPhone}`,
-    doc.amount ? `Amount: ${formatInr(doc.amount)}` : null,
+    `Type: ${doc.docTypeLabel || doc.docType}`,
+    `Customer: ${doc.customerName || ""}`,
+    `Phone: ${doc.customerPhone || ""}`,
+    doc.amount !== null && doc.amount !== undefined
+      ? `Amount: ${formatInr(doc.amount)}`
+      : null,
     doc.location ? `Location: ${doc.location}` : null,
     doc.details ? `Details: ${doc.details}` : null,
   ]
@@ -173,24 +319,40 @@ export function buildWhatsAppMessage(doc, refId) {
     .join("\n");
 }
 
-/** Builds the full create-doc response from validated input. */
+/**
+ * Create complete document response.
+ */
 export function buildDocument(value, date = new Date()) {
-  const { tag, label } = DOC_TYPES[value.docType];
+  const type = DOC_TYPES[value.docType];
+
+  if (!type) {
+    throw new Error("Invalid document type.");
+  }
+
+  const { tag, label } = type;
+
   const refId = makeRefId(tag, date);
+
   const document = {
     refId,
     tag,
+    docType: value.docType,
     docTypeLabel: label,
     ...value,
     createdAt: date.toISOString(),
   };
-  const text = buildWhatsAppMessage(document, refId);
+
+  const message = buildWhatsAppMessage(
+    document,
+    refId
+  );
 
   return {
     success: true,
     refId,
     tag,
-    whatsappUrl: `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(text)}`,
+    whatsappUrl:
+      `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(message)}`,
     document,
   };
 }
